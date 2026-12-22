@@ -1,56 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="690" viewBox="0 0 960 690" role="img" aria-labelledby="title desc">
-  <title id="title">Как устроен activation probe</title>
-  <desc id="desc">Слева направо показан поток: языковая модель выдаёт активации выбранного среднего слоя; небольшой probe обрабатывает их через MLP и QV-attention с EMA; выходные logits сравнивают с порогом на каждом токене. Ниже разделены агрегирование префиксов при обучении и пороговая проверка при генерации.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#245a54"/></marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="950" viewBox="0 0 760 950" role="img" aria-labelledby="title desc">
+  <title id="title">Откуда берётся оценка префикса</title>
+  <desc id="desc">Из остаточного потока выбранного слоя берут вектор активаций. Классификатор с MLP, QV-вниманием и EMA выдаёт логиты. При обучении их объединяют, при генерации сравнивают с порогом. Ниже отдельный учебный пример по работе о Gemini: при весах 1 и 3 среднее значений 2 и 6 равно 5.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#07665e"/></marker></defs>
   <style>
-    text{font-family:Arial,sans-serif;fill:#172b3a}.title{font-size:34px;font-weight:bold}.heading{font-size:23px;font-weight:bold}.body{font-size:19px}.small{font-size:17px;fill:#375265}.box{fill:#fff;stroke:#9cb7bf;stroke-width:1.5}.green{fill:#e2eeed;stroke:#9cb7bf;stroke-width:1.5}.line{fill:none;stroke:#245a54;stroke-width:2;marker-end:url(#arrow)}
+    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:25px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.box{fill:#fff;stroke:#98b3bf;stroke-width:1.5}.flow{fill:none;stroke:#07665e;stroke-width:3;marker-end:url(#arr)}.key{fill:#07665e;font-weight:700}
   </style>
-  <rect width="960" height="690" fill="#f7fafb"/><rect width="960" height="6" fill="#245a54"/>
-  <text x="34" y="58" class="title">Что происходит внутри activation probe</text>
-  <text x="34" y="92" class="small">Упрощённая схема по техническому описанию OpenAI; веса и production-пороги не опубликованы.</text>
-
-  <rect x="34" y="132" width="215" height="154" rx="7" class="box"/>
-  <text x="53" y="166" class="heading">Языковая</text><text x="53" y="194" class="heading">модель</text>
-  <text x="53" y="231" class="body">Генерирует</text><text x="53" y="256" class="body">очередной токен</text>
-  <path d="M249 208H286" class="line"/>
-
-  <rect x="292" y="132" width="218" height="154" rx="7" class="green"/>
-  <text x="311" y="166" class="heading">Активации</text><text x="311" y="194" class="heading">residual stream</text>
-  <text x="311" y="231" class="body">Обычно слой</text><text x="311" y="256" class="body">около середины</text>
-  <path d="M510 208H547" class="line"/>
-
-  <rect x="553" y="132" width="220" height="154" rx="7" class="box"/>
-  <text x="572" y="166" class="heading">Probe</text>
-  <text x="572" y="201" class="body">MLP + QV-attention</text>
-  <text x="572" y="229" class="body">и EMA-состояние</text>
-  <text x="572" y="260" class="small">малый потоковый буфер</text>
-  <path d="M773 208H810" class="line"/>
-
-  <rect x="816" y="132" width="110" height="154" rx="7" class="green"/>
-  <text x="832" y="170" class="heading">Logits</text><text x="832" y="201" class="body">по</text><text x="832" y="228" class="body">классам</text>
-  <text x="832" y="261" class="small">на токен</text>
-
-  <path d="M871 286V322H652" class="line"/>
-  <rect x="420" y="326" width="232" height="62" rx="7" class="green"/>
-  <text x="536" y="365" text-anchor="middle" class="heading">Logit выше порога?</text>
-  <path d="M420 357H282V402" class="line"/><path d="M652 357H785V402" class="line"/>
-  <text x="298" y="395" class="small">Нет</text><text x="797" y="395" class="small">Да</text>
-  <rect x="42" y="406" width="416" height="96" rx="7" class="box"/>
-  <text x="62" y="441" class="heading">Выдача продолжается</text>
-  <text x="62" y="474" class="body">Следующий токен → новый logit.</text>
-  <path d="M458 454H501V286" class="line"/>
-  <rect x="502" y="406" width="416" height="96" rx="7" class="box"/>
-  <text x="522" y="441" class="heading">Пауза и итоговая оценка</text>
-  <text x="522" y="474" class="body">Reasoning model; инструменты ждут safe.</text>
-
-  <rect x="34" y="532" width="432" height="120" rx="7" class="green"/>
-  <text x="54" y="568" class="heading">При обучении</text>
-  <text x="54" y="598" class="body">Один label на сообщение → rolling</text>
-  <text x="54" y="625" class="body">softmax сводит оценки префиксов.</text>
-  <rect x="494" y="532" width="432" height="120" rx="7" class="green"/>
-  <text x="514" y="568" class="heading">При генерации</text>
-  <text x="514" y="598" class="body">Проверка каждого префикса → решение</text>
-  <text x="514" y="625" class="body">может сработать до конца ответа.</text>
+  <rect width="760" height="950" fill="#f5f8fa"/>
+  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
+  <text x="52" y="51" text-anchor="middle" class="id">05</text>
+  <text x="94" y="54" class="title">Внутри классификатора активаций</text>
+  <text x="30" y="98" class="note">Архитектура OpenAI · Показан один выход классификатора</text>
+  <rect x="28" y="128" width="248" height="222" rx="7" class="box"/>
+  <text x="152" y="165" class="head" text-anchor="middle">Основная модель</text>
+  <path d="M57 198H247 M57 217H247 M57 277H247 M57 296H247 M57 315H247" stroke="#a7bdc8" stroke-width="7"/>
+  <rect x="55" y="232" width="194" height="30" rx="3" fill="#07665e"/>
+  <text x="152" y="254" text-anchor="middle" class="id" style="font-size:20px">Выбранный слой</text>
+  <path d="M249 247H335" class="flow"/>
+  <rect x="338" y="128" width="394" height="222" rx="7" class="box"/>
+  <text x="360" y="165" class="head">Классификатор</text>
+  <text x="360" y="200">Вход: вектор активаций</text>
+  <rect x="357" y="219" width="356" height="57" rx="6" fill="#dcefeb"/>
+  <text x="535" y="255" text-anchor="middle" class="key">MLP + QV-внимание + EMA</text>
+  <text x="360" y="317">Выход: логит префикса</text>
+  <path d="M535 350V378H198V405" class="flow"/>
+  <path d="M535 378H562V405" class="flow"/>
+  <rect x="28" y="408" width="340" height="152" rx="7" class="box"/>
+  <text x="48" y="445" class="head">При обучении</text>
+  <text x="48" y="479">Rolling softmax даёт</text>
+  <text x="48" y="509">общую оценку для</text>
+  <text x="48" y="539">всего сообщения.</text>
+  <rect x="392" y="408" width="340" height="152" rx="7" fill="#dcefeb"/>
+  <text x="412" y="445" class="head">При генерации</text>
+  <text x="412" y="479">Каждую новую оценку</text>
+  <text x="412" y="509">сравнивают с порогом</text>
+  <text x="412" y="539">до конца ответа.</text>
+  <path d="M28 591H732" stroke="#c2d1d9" stroke-width="2"/>
+  <text x="30" y="632" class="head">Одна голова внимания · Пример по работе о Gemini</text>
+  <text x="30" y="664" class="note">Учебный расчёт для двух позиций по формуле 8 из § 3.1.4.</text>
+  <rect x="28" y="703" width="188" height="115" rx="7" class="box"/>
+  <text x="122" y="740" class="head" text-anchor="middle">После MLP</text>
+  <text x="122" y="772" text-anchor="middle">два вектора</text>
+  <text x="122" y="802" text-anchor="middle">y₁ и y₂</text>
+  <path d="M216 760H245V719H271" class="flow"/>
+  <path d="M245 760V802H271" class="flow"/>
+  <rect x="274" y="686" width="390" height="66" rx="6" fill="#dcefeb"/>
+  <text x="296" y="727" class="key">Q → веса exp(q · y): 1 и 3</text>
+  <rect x="274" y="769" width="390" height="66" rx="6" fill="#e0ebf1"/>
+  <text x="296" y="810" class="head">V → значения v · y: 2 и 6</text>
+  <path d="M664 719H703V857" class="flow"/>
+  <path d="M664 802H703" stroke="#07665e" stroke-width="3"/>
+  <circle cx="703" cy="802" r="5" fill="#07665e"/>
+  <rect x="28" y="860" width="704" height="66" rx="6" fill="#132d42"/>
+  <text x="380" y="901" class="head" text-anchor="middle" style="fill:#fff">Выход головы: (1 × 2 + 3 × 6) / (1 + 3) = 5</text>
 </svg>

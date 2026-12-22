@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="527" viewBox="0 0 760 527" role="img" aria-labelledby="title desc">
+  <title id="title">Почему нельзя перемножать две полноты</title>
+  <desc id="desc">На одних и тех же ста примерах проверка A распознаёт девяносто случаев, Б восемьдесят. Если восемьдесят случаев Б входят в A, общий результат равен восьмидесяти. Когда ошибки не пересекаются, обе проверки распознают семьдесят общих случаев.</desc>
+  <style>
+    text{font:22px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:24px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.key{font-weight:700;fill:#07665e}.band{fill:#e0e9ee}.one{fill:#22516a}.two{fill:#11766a}
+  </style>
+  <rect width="760" height="527" fill="#f5f8fa"/>
+  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
+  <text x="52" y="51" text-anchor="middle" class="id">08</text>
+  <text x="94" y="54" class="title">Те же проценты, разный итог</text>
+  <text x="30" y="98" class="note">Учебный пример · Обе проверки видят одни и те же 100 случаев.</text>
+  <text x="30" y="151" class="head">Случаи Б целиком входят в А</text>
+  <text x="730" y="151" text-anchor="end" class="key">Общих: 80</text>
+  <text x="30" y="201">А</text><text x="30" y="244">Б</text>
+  <rect x="76" y="175" width="650" height="34" class="band"/><rect x="76" y="175" width="585" height="34" class="one"/>
+  <rect x="76" y="218" width="650" height="34" class="band"/><rect x="76" y="218" width="520" height="34" class="two"/>
+  <text x="90" y="200" class="id">1–90</text><text x="90" y="243" class="id">1–80</text>
+  <path d="M76 260V270H596V260" stroke="#07665e" stroke-width="3" fill="none"/>
+  <text x="30" y="327" class="head">У каждой проверки свои пропуски</text>
+  <text x="730" y="327" text-anchor="end" class="key">Общих: 70</text>
+  <text x="30" y="377">А</text><text x="30" y="420">Б</text>
+  <rect x="76" y="351" width="650" height="34" class="band"/><rect x="76" y="351" width="585" height="34" class="one"/>
+  <rect x="76" y="394" width="650" height="34" class="band"/><rect x="206" y="394" width="520" height="34" class="two"/>
+  <text x="90" y="376" class="id">1–90</text><text x="220" y="419" class="id">21–100</text>
+  <path d="M206 436V446H661V436" stroke="#07665e" stroke-width="3" fill="none"/>
+  <text x="30" y="495" class="note">Полосы показывают найденные случаи. Под скобкой они совпадают.</text>
+</svg>

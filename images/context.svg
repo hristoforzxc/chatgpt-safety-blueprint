@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="546" viewBox="0 0 760 546" role="img" aria-labelledby="title desc">
+  <title id="title">Две разные сводки</title>
+  <desc id="desc">При сжатии контекста сводка передаёт ход одной задачи в следующее окно. В редкой ситуации высокого риска сводка безопасности может дать сведения о предыдущем разговоре в другом чате. Для неё ограничены назначение и срок использования.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#07665e"/></marker></defs>
+  <style>
+    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:25px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.box{fill:#fff;stroke:#98b3bf;stroke-width:1.5}.flow{fill:none;stroke:#07665e;stroke-width:3;marker-end:url(#arr)}.key{fill:#07665e;font-weight:700}
+  </style>
+  <rect width="760" height="546" fill="#f5f8fa"/>
+  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
+  <text x="52" y="51" text-anchor="middle" class="id">10</text>
+  <text x="94" y="54" class="title">Две сводки с разной задачей</text>
+  <text x="30" y="115" class="head">Сжатие контекста · Одна длинная задача</text>
+  <rect x="28" y="142" width="195" height="85" rx="7" class="box"/>
+  <rect x="268" y="142" width="224" height="85" rx="7" fill="#dcefeb"/>
+  <rect x="537" y="142" width="195" height="85" rx="7" class="box"/>
+  <path d="M223 185H265" class="flow"/><path d="M492 185H534" class="flow"/>
+  <g text-anchor="middle">
+    <text x="126" y="178">Прежнее</text><text x="126" y="206">окно</text>
+    <text x="380" y="178" class="key">Что сделано</text><text x="380" y="206" class="key">и что осталось</text>
+    <text x="634" y="178">Следующее</text><text x="634" y="206">окно</text>
+  </g>
+  <text x="30" y="263" class="note">Цель: продолжить работу, когда вся история уже не помещается.</text>
+  <path d="M28 291H732" stroke="#b3c7d0"/>
+  <text x="30" y="335" class="head">Сводка безопасности · Редкий случай высокого риска</text>
+  <rect x="28" y="362" width="195" height="85" rx="7" class="box"/>
+  <rect x="268" y="362" width="224" height="85" rx="7" fill="#dcefeb"/>
+  <rect x="537" y="362" width="195" height="85" rx="7" class="box"/>
+  <path d="M223 405H265" class="flow"/><path d="M492 405H534" class="flow"/>
+  <g text-anchor="middle">
+    <text x="126" y="398">Ранний</text><text x="126" y="426">разговор</text>
+    <text x="380" y="398" class="key">Краткая запись</text><text x="380" y="426" class="key">о риске</text>
+    <text x="634" y="398">Связанный</text><text x="634" y="426">разговор</text>
+  </g>
+  <text x="30" y="485" class="note">Цель: учесть серьёзную угрозу в подходящем контексте.</text>
+  <text x="30" y="514" class="note">Точный срок хранения в майской публикации не указан.</text>
+</svg>

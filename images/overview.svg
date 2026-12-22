@@ -1,28 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="590" viewBox="0 0 800 590" role="img" aria-labelledby="title desc">
-  <title id="title">Какие проверки описывает OpenAI</title>
-  <desc id="desc">Четыре примера, а не последовательность проверок: обучение модели, оценка ответа при срабатывании классификатора Bio или Cyber, мониторинг активаций с паузой выше порога, меры для чата или аккаунта. Moderation API показан отдельно.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="585" viewBox="0 0 760 585" role="img" aria-labelledby="title desc">
+  <title id="title">Какие решения различают в ChatGPT</title>
+  <desc id="desc">Каждая строка описывает самостоятельную задачу: выбрать ответ, оценить его содержание, проверить действия агента или принять меры по разговору. Публичный Moderation API даёт оценки приложениям.</desc>
   <style>
-    text{font-family:Arial,sans-serif;fill:#172b3a}.title{font-size:34px;font-weight:bold}.heading{font-size:24px;font-weight:bold}.body{font-size:21px}.num{font-size:22px;font-weight:bold;fill:#245a54}.note{font-size:19px;fill:#375265}
+    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:25px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.icon{stroke:#07665e;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
   </style>
-  <rect width="800" height="590" fill="#f7fafb"/>
-  <rect width="800" height="6" fill="#245a54"/>
-  <text x="34" y="58" class="title">Какие проверки описывает OpenAI</text>
-  <text x="34" y="91" class="note">Четыре примера из публикаций. Номера не задают порядок проверок.</text>
-  <path d="M34 113H766 M34 221H766 M34 329H766 M34 437H766" stroke="#b9c9d0"/>
-  <text x="34" y="151" class="num">01</text>
-  <text x="86" y="151" class="heading">До диалога: обучение модели</text>
-  <text x="86" y="183" class="body">Модель учат соблюдать правила ответа.</text>
-  <text x="34" y="259" class="num">02</text>
-  <text x="86" y="259" class="heading">Проверка ответа: пример Bio и Cyber</text>
-  <text x="86" y="291" class="body">Есть тематический сигнал → Safety Reasoner оценивает ответ.</text>
-  <text x="86" y="317" class="body">Высокий риск по оценке Safety Reasoner → блокировка.</text>
-  <text x="34" y="367" class="num">03</text>
-  <text x="86" y="367" class="heading">Проверка во время генерации</text>
-  <text x="86" y="399" class="body">Модель генерирует → activation probe читает активации.</text>
-  <text x="86" y="425" class="body">Оценка выше порога → пауза выдачи и проверка.</text>
-  <text x="34" y="475" class="num">04</text>
-  <text x="86" y="475" class="heading">Меры на уровне ChatGPT</text>
-  <text x="86" y="507" class="body">В отдельных случаях меры касаются чата или аккаунта.</text>
-  <rect x="34" y="537" width="732" height="36" fill="#e2eeed"/>
-  <text x="49" y="561" class="note">Moderation API — отдельный сервис для приложений.</text>
+  <rect width="760" height="585" fill="#f5f8fa"/>
+  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
+  <text x="52" y="51" text-anchor="middle" class="id">02</text>
+  <text x="94" y="54" class="title">Что именно проверяют</text>
+  <text x="30" y="98" class="note">У каждого вопроса свой механизм. Строки можно читать независимо.</text>
+  <path d="M28 120H732 M28 210H732 M28 300H732 M28 390H732" stroke="#b3c7d0"/>
+  <g class="icon">
+    <path d="M34 146H76V176H52L41 186V176H34Z M44 156H66 M44 165H58"/>
+    <circle cx="51" cy="249" r="16"/><path d="M63 261L78 276 M44 249L50 255L60 243"/>
+    <path d="M35 322H76V359H35Z M35 331H76 M43 340L50 346L43 352 M56 352H68"/>
+    <path d="M55 408L76 416V430Q76 445 55 455Q34 445 34 430V416Z M45 430L53 438L66 422"/>
+  </g>
+  <text x="104" y="155" class="head">Как ответить на вопрос?</text>
+  <text x="104" y="187">Обучение влияет на то, что напишет сама модель.</text>
+  <text x="104" y="245" class="head">Можно ли показать этот ответ?</text>
+  <text x="104" y="277">Классификатор подаёт сигнал. Дальше проверяют риск.</text>
+  <text x="104" y="335" class="head">Агент делает то, что ему поручили?</text>
+  <text x="104" y="367">Монитор сопоставляет действия агента с заданием.</text>
+  <text x="104" y="425" class="head">Нужны ли меры в самом сервисе?</text>
+  <text x="104" y="457">Предупреждение, завершение чата, ограничение доступа.</text>
+  <rect x="28" y="487" width="704" height="76" rx="6" fill="#dcefeb"/>
+  <text x="47" y="518" class="head">Внешнее приложение · Moderation API</text>
+  <text x="47" y="547">Разработчик получает оценки и применяет свои правила.</text>
 </svg>

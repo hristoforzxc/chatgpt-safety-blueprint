@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="550" viewBox="0 0 760 550" role="img" aria-labelledby="title desc">
+  <title id="title">Экспоненциальное среднее на четырёх шагах</title>
+  <desc id="desc">Условный числовой пример. При начальном значении ноль и весе нового наблюдения одна вторая последовательность 2, 6, 4, 8 даёт сглаженные значения 1, 3,5, 3,75 и 5,875. Это не данные OpenAI.</desc>
+  <style>
+    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:24px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.ema{fill:#07665e;font-weight:700}.raw{fill:#895012;font-weight:700}
+  </style>
+  <rect width="760" height="550" fill="#f5f8fa"/>
+  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
+  <text x="52" y="51" text-anchor="middle" class="id">06</text>
+  <text x="94" y="54" class="title">Как среднее помнит прошлое</text>
+  <text x="30" y="98" class="note">Учебный пример · Начинаем с нуля · Вес нового значения: 0,5</text>
+  <path d="M30 139H83" stroke="#a96317" stroke-width="3" stroke-dasharray="8 5"/>
+  <rect x="50" y="132" width="14" height="14" fill="#a96317"/>
+  <text x="97" y="147" class="raw">Вход</text>
+  <path d="M252 139H307" stroke="#07665e" stroke-width="4"/>
+  <circle cx="279" cy="139" r="8" fill="#07665e"/>
+  <text x="321" y="147" class="ema">Скользящее среднее (EMA)</text>
+  <path d="M80 182H722 M80 244H722 M80 306H722 M80 368H722 M80 430H722" stroke="#bfd0da" stroke-width="1.5"/>
+  <g text-anchor="end" class="note">
+    <text x="60" y="190">8</text><text x="60" y="252">6</text><text x="60" y="314">4</text><text x="60" y="376">2</text><text x="60" y="438">0</text>
+  </g>
+  <path d="M150 368L318 244L486 306L654 182" stroke="#a96317" stroke-dasharray="8 5" stroke-width="3" fill="none"/>
+  <path d="M150 399L318 321.5L486 313.75L654 247.875" stroke="#07665e" stroke-width="4" fill="none"/>
+  <g fill="#a96317"><rect x="143" y="361" width="14" height="14"/><rect x="311" y="237" width="14" height="14"/><rect x="479" y="299" width="14" height="14"/><rect x="647" y="175" width="14" height="14"/></g>
+  <g fill="#07665e" stroke="#fff" stroke-width="2"><circle cx="150" cy="399" r="8"/><circle cx="318" cy="321.5" r="8"/><circle cx="486" cy="313.75" r="8"/><circle cx="654" cy="247.875" r="8"/></g>
+  <g text-anchor="middle">
+    <text x="150" y="348" class="raw">2</text><text x="318" y="226" class="raw">6</text><text x="486" y="282" class="raw">4</text><text x="687" y="190" class="raw">8</text>
+    <text x="123" y="407" class="ema">1</text><text x="318" y="357" class="ema">3,5</text><text x="486" y="349" class="ema">3,75</text><text x="654" y="283" class="ema">5,875</text>
+    <text x="150" y="465">Шаг 1</text><text x="318" y="465">Шаг 2</text><text x="486" y="465">Шаг 3</text><text x="654" y="465">Шаг 4</text>
+  </g>
+  <rect x="28" y="487" width="704" height="46" rx="6" fill="#dcefeb"/>
+  <text x="48" y="518" class="head">Шаг 4: 0,5 × 8 + 0,5 × 3,75 = 5,875</text>
+</svg>
