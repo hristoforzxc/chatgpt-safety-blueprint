@@ -1,55 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650" role="img" aria-labelledby="title desc">
-  <title id="title">Moderation API и ChatGPT решают разные задачи</title>
-  <desc id="desc">Слева показан публичный Moderation API: приложение отправляет текст или изображение и получает категории и оценки. Справа показана защита ChatGPT как набор слоёв: классификаторы, reasoner, внутренний монитор и меры продукта.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" x2="1" y2="1"><stop stop-color="#111a28"/><stop offset="1" stop-color="#1b2d42"/></linearGradient>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#61ddcf"/></marker>
-    <style>
-      .title{font:700 29px Arial,sans-serif;fill:#f6fbff}.sub{font:400 16px Arial,sans-serif;fill:#a9bfd0}.tag{font:700 14px Arial,sans-serif;fill:#67e1d2;letter-spacing:1px}.h{font:700 20px Arial,sans-serif;fill:#f6fbff}.p{font:400 15px Arial,sans-serif;fill:#c6d6e2}.small{font:400 13px Arial,sans-serif;fill:#a9bfd0}.box{fill:#17283a;stroke:#2b465d;stroke-width:1.5}.line{fill:none;stroke:#61ddcf;stroke-width:3;marker-end:url(#arrow)}
-    </style>
-  </defs>
-  <rect width="1280" height="650" fill="url(#bg)"/>
-  <text x="64" y="62" class="title">Moderation API и ChatGPT решают разные задачи</text>
-  <text x="66" y="94" class="sub">У них могут быть похожие категории риска, но открытые материалы не связывают их в одну систему.</text>
-
-  <rect x="64" y="132" width="530" height="414" rx="16" fill="#142e3d" stroke="#34777a"/>
-  <text x="94" y="171" class="tag">ПУБЛИЧНЫЙ ИНСТРУМЕНТ</text>
-  <text x="94" y="211" class="h" style="font-size:24px">Moderation API</text>
-  <text x="94" y="241" class="p">Разработчик сам отправляет запрос</text>
-  <text x="94" y="264" class="p">и выбирает, что делать с результатом.</text>
-
-  <rect x="94" y="299" width="206" height="62" rx="11" class="box"/>
-  <text x="116" y="322" class="h" style="font-size:17px">Текст или</text>
-  <text x="116" y="343" class="h" style="font-size:17px">изображение</text>
-  <text x="116" y="357" class="small">Вход приложения</text>
-  <path d="M318 330 H370" class="line"/>
-  <rect x="392" y="299" width="166" height="62" rx="11" class="box"/>
-  <text x="414" y="326" class="h" style="font-size:17px">Категории</text>
-  <text x="414" y="347" class="small">Флаги и scores</text>
-  <path d="M475 381 V430" class="line"/>
-  <rect x="178" y="448" width="352" height="60" rx="11" fill="#1b4550" stroke="#397e80"/>
-  <text x="202" y="472" class="h" style="font-size:17px">Порог и действие</text>
-  <text x="202" y="493" class="small">Приложение выбирает, что делать с сигналом.</text>
-
-  <rect x="686" y="132" width="530" height="414" rx="16" fill="#211d3a" stroke="#715c9d"/>
-  <text x="716" y="171" class="tag" style="fill:#d09cff">ПРОДУКТОВЫЙ КОНТУР</text>
-  <text x="716" y="211" class="h" style="font-size:24px">Проверки ChatGPT</text>
-  <text x="716" y="241" class="p">Продукт может сочетать несколько</text>
-  <text x="716" y="264" class="p">слоёв до, во время и после ответа.</text>
-
-  <rect x="716" y="299" width="202" height="62" rx="11" class="box"/>
-  <text x="738" y="326" class="h" style="font-size:17px">Запрос и контекст</text>
-  <text x="738" y="347" class="small">История, изображения</text>
-  <path d="M936 330 H988" class="line"/>
-  <rect x="1010" y="299" width="176" height="62" rx="11" class="box"/>
-  <text x="1032" y="326" class="h" style="font-size:17px">Слои проверки</text>
-  <text x="1032" y="343" class="small">Classifier · Reasoner</text>
-  <text x="1032" y="357" class="small">и activation probe</text>
-  <path d="M1098 381 V430" class="line"/>
-  <rect x="800" y="448" width="350" height="60" rx="11" fill="#3b2b48" stroke="#875ca8"/>
-  <text x="824" y="475" class="h" style="font-size:17px">Меры продукта и аккаунта</text>
-  <text x="824" y="497" class="small">Пауза, проверка, ограничение действия</text>
-
-  <rect x="64" y="580" width="1152" height="40" rx="10" fill="#15283a" stroke="#29435b"/>
-  <text x="88" y="606" class="small">Схожие категории не доказывают одинаковый endpoint, модель или пороги.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="493" viewBox="0 0 800 493" role="img" aria-labelledby="title desc">
+  <title id="title">Moderation API: от запроса до решения</title>
+  <desc id="desc">Выберите отдельную проверку текста или изображения либо запросите оценки вместе с генерацией. Прочитайте флаги, оценки и типы данных. Действие выбирает приложение. Для сведений о ChatGPT нужна карточка конкретного выпуска.</desc>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#172b3a}.title{font-size:34px;font-weight:bold}.heading{font-size:24px;font-weight:bold}.body{font-size:21px}.num{font-size:22px;font-weight:bold;fill:#245a54}.note{font-size:19px;fill:#375265}
+  </style>
+  <rect width="800" height="493" fill="#f7fafb"/>
+  <rect width="800" height="6" fill="#245a54"/>
+  <text x="34" y="58" class="title">Moderation API: от запроса до решения</text>
+  <path d="M34 84H766 M34 204H766 M34 324H766" stroke="#b9c9d0"/>
+  <text x="34" y="124" class="num">01</text>
+  <text x="86" y="124" class="heading">Выберите способ проверки</text>
+  <text x="86" y="156" class="body">Отдельный материал → POST /v1/moderations.</text>
+  <text x="86" y="182" class="body">Вместе с генерацией → параметр moderation.</text>
+  <text x="34" y="244" class="num">02</text>
+  <text x="86" y="244" class="heading">Прочитайте результат</text>
+  <text x="86" y="276" class="body">Проверьте флаг flagged, оценки и типы входных данных.</text>
+  <text x="86" y="302" class="body">Inline в стриме: оценки придут после полного вывода.</text>
+  <text x="34" y="364" class="num">03</text>
+  <text x="86" y="364" class="heading">Примените правила приложения</text>
+  <text x="86" y="396" class="body">Решите, показать ответ или отправить на проверку.</text>
+  <rect x="34" y="424" width="732" height="49" fill="#e2eeed"/>
+  <text x="49" y="455" class="note">Для сведений о ChatGPT откройте System Card нужного выпуска.</text>
 </svg>

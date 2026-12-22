@@ -1,82 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
-  <title id="title">Как ChatGPT проверяет запросы и ответы</title>
-  <desc id="desc">Упрощённая схема по открытым материалам OpenAI: обучение модели, тематический классификатор, Safety Reasoner, монитор внутренних сигналов во время генерации и отдельные меры продукта.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101a2a"/><stop offset="1" stop-color="#17273a"/></linearGradient>
-    <linearGradient id="cyan" x1="0" x2="1"><stop stop-color="#54e4d2"/><stop offset="1" stop-color="#57a9ff"/></linearGradient>
-    <linearGradient id="violet" x1="0" x2="1"><stop stop-color="#b18cff"/><stop offset="1" stop-color="#ff8db7"/></linearGradient>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#65ddcf"/></marker>
-    <marker id="arrowViolet" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#c59aff"/></marker>
-    <style>
-      .title{font:700 31px Arial,sans-serif;fill:#f6fbff}.subtitle{font:400 16px Arial,sans-serif;fill:#a9bfd0}.label{font:700 14px Arial,sans-serif;fill:#67e1d2;letter-spacing:1px}.head{font:700 20px Arial,sans-serif;fill:#f6fbff}.body{font:400 15px Arial,sans-serif;fill:#c6d6e2}.small{font:400 13px Arial,sans-serif;fill:#a9bfd0}.tiny{font:400 12px Arial,sans-serif;fill:#89a3b6}.card{fill:#17283a;stroke:#2b465d;stroke-width:1.5}.line{fill:none;stroke:#65ddcf;stroke-width:3;marker-end:url(#arrow)}.violetLine{fill:none;stroke:#c59aff;stroke-width:3;marker-end:url(#arrowViolet)}
-    </style>
-  </defs>
-
-  <rect width="1440" height="900" fill="url(#bg)"/>
-  <circle cx="1280" cy="70" r="180" fill="#35628c" opacity=".10"/>
-  <circle cx="80" cy="830" r="220" fill="#2e8f8b" opacity=".08"/>
-
-  <text x="76" y="72" class="title">Как ChatGPT проверяет запросы и ответы</text>
-  <text x="78" y="103" class="subtitle">Упрощённая схема по открытым материалам OpenAI. Она показывает описанные слои, а не закрытый маршрут каждого сообщения.</text>
-
-  <text x="78" y="156" class="label">МОДЕЛЬ УЧАТ ДО ЧАТА, ЗАПРОС ОБРАБАТЫВАЮТ В ДИАЛОГЕ</text>
-  <rect x="76" y="176" width="1288" height="100" rx="16" class="card"/>
-  <rect x="98" y="198" width="270" height="56" rx="11" fill="#203b50" stroke="#3e6a80"/>
-  <text x="120" y="221" class="head" style="font-size:17px">Обучение модели</text>
-  <text x="120" y="244" class="small">До начала диалога</text>
-  <path d="M396 192 V260" fill="none" stroke="#41617a" stroke-width="1.5"/>
-  <rect x="426" y="198" width="270" height="56" rx="11" fill="#203b50" stroke="#3e6a80"/>
-  <text x="449" y="221" class="head" style="font-size:17px">Запрос и контекст</text>
-  <text x="449" y="244" class="small">Текст, изображения, история</text>
-  <path d="M718 226 H786" class="line"/>
-  <rect x="806" y="198" width="256" height="56" rx="11" fill="#203b50" stroke="#3e6a80"/>
-  <text x="829" y="221" class="head" style="font-size:17px">Генерация ответа</text>
-  <text x="829" y="244" class="small">Текст или вызов инструмента</text>
-  <path d="M1084 226 H1152" class="line"/>
-  <rect x="1172" y="198" width="168" height="56" rx="11" fill="#203b50" stroke="#3e6a80"/>
-  <text x="1194" y="221" class="head" style="font-size:17px">Результат</text>
-  <text x="1194" y="244" class="small">Ответ или пауза</text>
-
-  <text x="78" y="332" class="label">ПРОВЕРКИ ВО ВРЕМЯ РАБОТЫ</text>
-  <rect x="76" y="352" width="1288" height="252" rx="16" fill="#142536" stroke="#2b465d"/>
-  <rect x="100" y="382" width="270" height="82" rx="12" class="card"/>
-  <text x="124" y="412" class="head" style="font-size:18px">Тематический</text>
-  <text x="124" y="436" class="head" style="font-size:18px">классификатор</text>
-  <text x="124" y="456" class="small">Отмечает отдельные области риска</text>
-  <text x="384" y="389" class="tiny">если отмечен</text>
-  <path d="M392 423 H464" class="line"/>
-  <rect x="486" y="382" width="270" height="82" rx="12" class="card"/>
-  <text x="510" y="412" class="head" style="font-size:18px">Safety Reasoner</text>
-  <text x="510" y="438" class="small">Сверяет случай с подробными</text>
-  <text x="510" y="458" class="small">правилами и таксономией</text>
-  <path d="M778 423 H850" class="line"/>
-  <rect x="872" y="382" width="270" height="82" rx="12" class="card"/>
-  <text x="896" y="412" class="head" style="font-size:18px">Ответ или инструмент</text>
-  <text x="896" y="438" class="small">Продолжить, задержать</text>
-  <text x="896" y="458" class="small">или отправить на проверку</text>
-  <path d="M1007 482 V532" class="violetLine"/>
-  <rect x="804" y="544" width="406" height="38" rx="10" fill="#2b2441" stroke="#805aa8"/>
-  <text x="829" y="568" class="small" style="fill:#e1caff">Высокий сигнал → дополнительная проверка</text>
-
-  <rect x="100" y="500" width="624" height="66" rx="12" fill="#1d3344" stroke="#315b6a"/>
-  <text x="124" y="527" class="head" style="font-size:17px">Activation probe</text>
-  <text x="124" y="550" class="small">Следит за внутренними сигналами по мере генерации.</text>
-  <path d="M724 533 C758 533 770 563 804 563" class="violetLine"/>
-
-  <text x="78" y="654" class="label">КОНТЕКСТ И ПРОДУКТОВЫЕ МЕРЫ</text>
-  <rect x="76" y="675" width="1288" height="116" rx="16" class="card"/>
-  <rect x="100" y="700" width="276" height="66" rx="11" fill="#203b50" stroke="#3e6a80"/>
-  <text x="124" y="728" class="head" style="font-size:17px">Контекст переписки</text>
-  <text x="124" y="751" class="small">Повторяющиеся сигналы и история</text>
-  <path d="M400 733 H470" class="line"/>
-  <rect x="490" y="700" width="276" height="66" rx="11" fill="#203b50" stroke="#3e6a80"/>
-  <text x="514" y="728" class="head" style="font-size:17px">Меры продукта</text>
-  <text x="514" y="751" class="small">Пауза, ограничение, проверка случая</text>
-  <rect x="880" y="700" width="436" height="66" rx="11" fill="#203b50" stroke="#3e6a80"/>
-  <text x="880" y="654" class="label">ОТДЕЛЬНЫЙ СЕРВИС</text>
-  <text x="904" y="728" class="head" style="font-size:17px">Moderation API</text>
-  <text x="904" y="751" class="small">Публичный сервис для приложений</text>
-
-  <rect x="76" y="824" width="1288" height="43" rx="10" fill="#15283a" stroke="#29435b"/>
-  <text x="98" y="851" class="tiny">Открытые источники не раскрывают полный маршрут, точные пороги и список проверок для каждого режима ChatGPT.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="590" viewBox="0 0 800 590" role="img" aria-labelledby="title desc">
+  <title id="title">Какие проверки описывает OpenAI</title>
+  <desc id="desc">Четыре примера, а не последовательность проверок: обучение модели, оценка ответа при срабатывании классификатора Bio или Cyber, мониторинг активаций с паузой выше порога, меры для чата или аккаунта. Moderation API показан отдельно.</desc>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#172b3a}.title{font-size:34px;font-weight:bold}.heading{font-size:24px;font-weight:bold}.body{font-size:21px}.num{font-size:22px;font-weight:bold;fill:#245a54}.note{font-size:19px;fill:#375265}
+  </style>
+  <rect width="800" height="590" fill="#f7fafb"/>
+  <rect width="800" height="6" fill="#245a54"/>
+  <text x="34" y="58" class="title">Какие проверки описывает OpenAI</text>
+  <text x="34" y="91" class="note">Четыре примера из публикаций. Номера не задают порядок проверок.</text>
+  <path d="M34 113H766 M34 221H766 M34 329H766 M34 437H766" stroke="#b9c9d0"/>
+  <text x="34" y="151" class="num">01</text>
+  <text x="86" y="151" class="heading">До диалога: обучение модели</text>
+  <text x="86" y="183" class="body">Модель учат соблюдать правила ответа.</text>
+  <text x="34" y="259" class="num">02</text>
+  <text x="86" y="259" class="heading">Проверка ответа: пример Bio и Cyber</text>
+  <text x="86" y="291" class="body">Есть тематический сигнал → Safety Reasoner оценивает ответ.</text>
+  <text x="86" y="317" class="body">Высокий риск по оценке Safety Reasoner → блокировка.</text>
+  <text x="34" y="367" class="num">03</text>
+  <text x="86" y="367" class="heading">Проверка во время генерации</text>
+  <text x="86" y="399" class="body">Модель генерирует → activation probe читает активации.</text>
+  <text x="86" y="425" class="body">Оценка выше порога → пауза выдачи и проверка.</text>
+  <text x="34" y="475" class="num">04</text>
+  <text x="86" y="475" class="heading">Меры на уровне ChatGPT</text>
+  <text x="86" y="507" class="body">В отдельных случаях меры касаются чата или аккаунта.</text>
+  <rect x="34" y="537" width="732" height="36" fill="#e2eeed"/>
+  <text x="49" y="561" class="note">Moderation API — отдельный сервис для приложений.</text>
 </svg>

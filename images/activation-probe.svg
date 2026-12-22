@@ -1,58 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680" role="img" aria-labelledby="title desc">
-  <title id="title">Что видит activation probe</title>
-  <desc id="desc">Во время генерации probe получает внутренние активации модели, считает оценку и при высоком сигнале может поставить выдачу или вызов инструмента на паузу до дополнительной проверки.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="584" viewBox="0 0 800 584" role="img" aria-labelledby="title desc">
+  <title id="title">Что происходит при срабатывании activation probe</title>
+  <desc id="desc">Во время генерации probe получает активации и вычисляет оценку. Пока оценка не превышает порог, выдача продолжается и проверка повторяется для следующего токена. При превышении порога выдачу приостанавливают, а сообщение передают другой модели для окончательной оценки. Вызов инструмента ждёт отметки о безопасности.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" x2="1" y2="1"><stop stop-color="#111a28"/><stop offset="1" stop-color="#1b2d42"/></linearGradient>
-    <linearGradient id="teal" x1="0" x2="1"><stop stop-color="#59dfce"/><stop offset="1" stop-color="#5ab3ff"/></linearGradient>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#61ddcf"/></marker>
-    <marker id="pinkArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d09cff"/></marker>
-    <style>
-      .title{font:700 30px Arial,sans-serif;fill:#f6fbff}.sub{font:400 16px Arial,sans-serif;fill:#a9bfd0}.label{font:700 14px Arial,sans-serif;fill:#67e1d2;letter-spacing:1px}.h{font:700 20px Arial,sans-serif;fill:#f6fbff}.p{font:400 15px Arial,sans-serif;fill:#c6d6e2}.small{font:400 13px Arial,sans-serif;fill:#a9bfd0}.box{fill:#17283a;stroke:#2b465d;stroke-width:1.5}.line{fill:none;stroke:#61ddcf;stroke-width:3;marker-end:url(#arrow)}.pink{fill:none;stroke:#d09cff;stroke-width:3;marker-end:url(#pinkArrow)}
-    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#245a54"/></marker>
   </defs>
-  <rect width="1280" height="680" fill="url(#bg)"/>
-  <text x="66" y="66" class="title">Что видит activation probe</text>
-  <text x="68" y="96" class="sub">Она следит за внутренним состоянием модели во время генерации, а не только за готовым текстом.</text>
-
-  <text x="68" y="151" class="label">ПОТОК ГЕНЕРАЦИИ</text>
-  <rect x="66" y="173" width="270" height="106" rx="14" class="box"/>
-  <text x="92" y="208" class="h">Модель генерирует</text>
-  <text x="92" y="234" class="h">очередной токен</text>
-  <text x="92" y="261" class="p">Ответ строится шаг за шагом.</text>
-  <path d="M358 226 H430" class="line"/>
-
-  <rect x="454" y="173" width="300" height="106" rx="14" class="box"/>
-  <text x="480" y="208" class="h">Внутренний сигнал</text>
-  <text x="480" y="235" class="p">Probe получает активации</text>
-  <text x="480" y="260" class="p">из выбранного участка модели.</text>
-  <path d="M776 226 H848" class="line"/>
-
-  <rect x="872" y="173" width="336" height="106" rx="14" class="box"/>
-  <text x="898" y="208" class="h">Оценка probe</text>
-  <text x="898" y="235" class="p">Классификатор обновляет score</text>
-  <text x="898" y="260" class="p">для нового состояния модели.</text>
-
-  <path d="M1039 302 V360" class="pink"/>
-  <text x="68" y="356" class="label">ЧТО ПРОИСХОДИТ ПОСЛЕ ОЦЕНКИ</text>
-
-  <rect x="66" y="380" width="506" height="132" rx="14" fill="#173846" stroke="#357b7b"/>
-  <circle cx="104" cy="424" r="17" fill="#56ddce"/>
-  <path d="M96 424 l7 7 l12 -16" fill="none" stroke="#10242c" stroke-width="3"/>
-  <text x="140" y="420" class="h">Сигнал ниже порога</text>
-  <text x="140" y="448" class="p">Ответ продолжает генерироваться.</text>
-  <text x="140" y="475" class="small">Probe снова проверит следующий шаг.</text>
-
-  <rect x="614" y="380" width="594" height="132" rx="14" fill="#342844" stroke="#875ca8"/>
-  <circle cx="654" cy="424" r="17" fill="#d09cff"/>
-  <path d="M646 416 l16 16 M662 416 l-16 16" stroke="#241a32" stroke-width="3"/>
-  <text x="690" y="420" class="h">Сигнал выше порога</text>
-  <text x="690" y="448" class="p">Поток могут поставить на паузу.</text>
-  <text x="690" y="475" class="small">Дополнительная проверка решает, что делать дальше.</text>
-
-  <path d="M914 532 V570" class="pink"/>
-  <rect x="688" y="578" width="520" height="42" rx="10" fill="#2b2441" stroke="#805aa8"/>
-  <text x="714" y="605" class="small" style="fill:#e1caff">Вызов инструмента ждёт разрешения, пока проверка не завершится.</text>
-
-  <rect x="66" y="640" width="1142" height="1" fill="#2b465d"/>
-  <text x="66" y="665" class="small">Высокий score: сигнал для проверки, а не доказательство нарушения. Веса, пороги и список включённых задач не опубликованы.</text>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#172b3a}.title{font-size:34px;font-weight:bold}.heading{font-size:24px;font-weight:bold}.body{font-size:20px}.label{font-size:18px;font-weight:bold;fill:#245a54}.line{fill:none;stroke:#245a54;stroke-width:2;marker-end:url(#arrow)}.card{fill:#fff;stroke:#9cb7bf}
+  </style>
+  <rect width="800" height="584" fill="#f7fafb"/>
+  <rect width="800" height="6" fill="#245a54"/>
+  <text x="34" y="58" class="title">Что делает activation probe</text>
+  <rect x="34" y="82" width="732" height="77" rx="6" class="card"/>
+  <text x="54" y="113" class="heading">1. Считает оценку по активациям</text>
+  <text x="54" y="141" class="body">Одна оценка на каждый токен во время генерации.</text>
+  <path d="M400 159V187" class="line"/>
+  <rect x="235" y="189" width="330" height="52" rx="6" fill="#e2eeed" stroke="#9cb7bf"/>
+  <text x="400" y="223" text-anchor="middle" class="heading">2. Порог превышен?</text>
+  <path d="M310 241V264H170V296" class="line"/>
+  <path d="M490 241V264H548V296" class="line"/>
+  <text x="183" y="288" class="label">Нет</text>
+  <text x="560" y="288" class="label">Да</text>
+  <rect x="34" y="298" width="272" height="113" rx="6" class="card"/>
+  <text x="54" y="331" class="heading">Выдача идёт</text>
+  <text x="54" y="359" class="body">Следующий токен →</text>
+  <text x="54" y="385" class="body">новая оценка (шаг 1).</text>
+  <rect x="330" y="298" width="436" height="113" rx="6" class="card"/>
+  <text x="350" y="331" class="heading">3. Пауза и проверка</text>
+  <text x="350" y="359" class="body">Выдачу приостанавливают.</text>
+  <text x="350" y="385" class="body">Случай оценивает отдельная модель.</text>
+  <path d="M548 411V433" class="line"/>
+  <rect x="330" y="435" width="436" height="125" rx="6" fill="#e2eeed" stroke="#9cb7bf"/>
+  <text x="350" y="466" class="heading">4. Решение после проверки</text>
+  <text x="350" y="495" class="body">Модель решает, безопасно ли сообщение.</text>
+  <text x="350" y="521" class="body">Вызов инструмента ждёт отметки</text>
+  <text x="350" y="547" class="body">о безопасности.</text>
 </svg>
