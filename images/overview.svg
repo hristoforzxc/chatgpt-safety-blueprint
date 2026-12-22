@@ -6,8 +6,9 @@
     <linearGradient id="cyan" x1="0" x2="1"><stop stop-color="#54e4d2"/><stop offset="1" stop-color="#57a9ff"/></linearGradient>
     <linearGradient id="violet" x1="0" x2="1"><stop stop-color="#b18cff"/><stop offset="1" stop-color="#ff8db7"/></linearGradient>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#65ddcf"/></marker>
+    <marker id="arrowViolet" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#c59aff"/></marker>
     <style>
-      .title{font:700 31px Arial,sans-serif;fill:#f6fbff}.subtitle{font:400 16px Arial,sans-serif;fill:#a9bfd0}.label{font:700 14px Arial,sans-serif;fill:#67e1d2;letter-spacing:1px}.head{font:700 20px Arial,sans-serif;fill:#f6fbff}.body{font:400 15px Arial,sans-serif;fill:#c6d6e2}.small{font:400 13px Arial,sans-serif;fill:#a9bfd0}.tiny{font:400 12px Arial,sans-serif;fill:#89a3b6}.card{fill:#17283a;stroke:#2b465d;stroke-width:1.5}.line{fill:none;stroke:#65ddcf;stroke-width:3;marker-end:url(#arrow)}.violetLine{fill:none;stroke:#c59aff;stroke-width:3;marker-end:url(#arrow)}
+      .title{font:700 31px Arial,sans-serif;fill:#f6fbff}.subtitle{font:400 16px Arial,sans-serif;fill:#a9bfd0}.label{font:700 14px Arial,sans-serif;fill:#67e1d2;letter-spacing:1px}.head{font:700 20px Arial,sans-serif;fill:#f6fbff}.body{font:400 15px Arial,sans-serif;fill:#c6d6e2}.small{font:400 13px Arial,sans-serif;fill:#a9bfd0}.tiny{font:400 12px Arial,sans-serif;fill:#89a3b6}.card{fill:#17283a;stroke:#2b465d;stroke-width:1.5}.line{fill:none;stroke:#65ddcf;stroke-width:3;marker-end:url(#arrow)}.violetLine{fill:none;stroke:#c59aff;stroke-width:3;marker-end:url(#arrowViolet)}
     </style>
   </defs>
 
@@ -18,12 +19,12 @@
   <text x="76" y="72" class="title">Как ChatGPT проверяет запросы и ответы</text>
   <text x="78" y="103" class="subtitle">Упрощённая схема по открытым материалам OpenAI. Она показывает описанные слои, а не закрытый маршрут каждого сообщения.</text>
 
-  <text x="78" y="156" class="label">БАЗОВЫЙ СЛОЙ</text>
+  <text x="78" y="156" class="label">МОДЕЛЬ УЧАТ ДО ЧАТА, ЗАПРОС ОБРАБАТЫВАЮТ В ДИАЛОГЕ</text>
   <rect x="76" y="176" width="1288" height="100" rx="16" class="card"/>
-  <rect x="98" y="198" width="218" height="56" rx="11" fill="#203b50" stroke="#3e6a80"/>
-  <text x="119" y="221" class="head" style="font-size:17px">Обучение модели</text>
-  <text x="119" y="244" class="small">Правила и безопасные ответы</text>
-  <path d="M338 226 H406" class="line"/>
+  <rect x="98" y="198" width="270" height="56" rx="11" fill="#203b50" stroke="#3e6a80"/>
+  <text x="120" y="221" class="head" style="font-size:17px">Обучение модели</text>
+  <text x="120" y="244" class="small">До начала диалога</text>
+  <path d="M396 192 V260" fill="none" stroke="#41617a" stroke-width="1.5"/>
   <rect x="426" y="198" width="270" height="56" rx="11" fill="#203b50" stroke="#3e6a80"/>
   <text x="449" y="221" class="head" style="font-size:17px">Запрос и контекст</text>
   <text x="449" y="244" class="small">Текст, изображения, история</text>
@@ -42,6 +43,7 @@
   <text x="124" y="412" class="head" style="font-size:18px">Тематический</text>
   <text x="124" y="436" class="head" style="font-size:18px">классификатор</text>
   <text x="124" y="456" class="small">Отмечает отдельные области риска</text>
+  <text x="384" y="389" class="tiny">если отмечен</text>
   <path d="M392 423 H464" class="line"/>
   <rect x="486" y="382" width="270" height="82" rx="12" class="card"/>
   <text x="510" y="412" class="head" style="font-size:18px">Safety Reasoner</text>
@@ -59,6 +61,7 @@
   <rect x="100" y="500" width="624" height="66" rx="12" fill="#1d3344" stroke="#315b6a"/>
   <text x="124" y="527" class="head" style="font-size:17px">Activation probe</text>
   <text x="124" y="550" class="small">Следит за внутренними сигналами по мере генерации.</text>
+  <path d="M724 533 C758 533 770 563 804 563" class="violetLine"/>
 
   <text x="78" y="654" class="label">КОНТЕКСТ И ПРОДУКТОВЫЕ МЕРЫ</text>
   <rect x="76" y="675" width="1288" height="116" rx="16" class="card"/>
