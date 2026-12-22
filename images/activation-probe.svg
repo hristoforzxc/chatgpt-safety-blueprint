@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680" role="img" aria-labelledby="title desc">
+  <title id="title">Потоковая проверка activation probe</title>
+  <desc id="desc">Каждый новый токен ответа сопровождается вектором внутренних активаций. Probe пересчитывает оценку: при низком сигнале поток продолжается, при превышении порога выдача ставится на паузу, а вызов инструмента ждёт проверки.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y2="1"><stop stop-color="#111a28"/><stop offset="1" stop-color="#1b2d42"/></linearGradient>
+    <linearGradient id="line" x1="0" x2="1"><stop stop-color="#59dfce"/><stop offset="1" stop-color="#69b9f4"/></linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#8ea8ba"/></marker>
+    <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#61ddcf"/></marker>
+    <style>
+      .title{font:700 35px Inter,Segoe UI,Arial,sans-serif;fill:#f4f8fb}.sub{font:400 16px Inter,Segoe UI,Arial,sans-serif;fill:#a9bdcd}.box{fill:#203449;stroke:#3b5870;stroke-width:1.5;rx:18}.boxA{fill:#203d49;stroke:#45877f;stroke-width:1.5;rx:18}.boxB{fill:#382c3d;stroke:#865d7a;stroke-width:1.5;rx:18}
+      .h{font:700 19px Inter,Segoe UI,Arial,sans-serif;fill:#f4f8fb}.p{font:400 15px Inter,Segoe UI,Arial,sans-serif;fill:#b8c8d4}.small{font:500 12px Inter,Segoe UI,Arial,sans-serif;fill:#91a8ba}.arrow{fill:none;stroke:#8ea8ba;stroke-width:2.5;marker-end:url(#arr)}.accent{fill:none;stroke:#61ddcf;stroke-width:2.5;marker-end:url(#arr2)}
+    </style>
+  </defs>
+  <rect width="1280" height="680" rx="28" fill="url(#bg)"/>
+  <text x="64" y="76" class="title">Пока ответ печатается, probe проверяет сигнал</text>
+  <text x="66" y="108" class="sub">Внешний фильтр читает текст; probe читает внутренние активации работающей модели.</text>
+
+  <rect x="66" y="164" width="240" height="142" class="box"/>
+  <text x="92" y="205" class="h">Генерация</text>
+  <text x="92" y="236" class="p">Модель выдаёт токен,</text>
+  <text x="92" y="260" class="p">затем следующий</text>
+  <text x="92" y="284" class="small">ответ ещё не завершён</text>
+  <path d="M306 235H364" class="arrow"/>
+
+  <rect x="378" y="164" width="254" height="142" class="boxA"/>
+  <text x="404" y="205" class="h">Вектор активаций</text>
+  <text x="404" y="236" class="p">Числовое представление</text>
+  <text x="404" y="260" class="p">из слоя модели</text>
+  <text x="404" y="284" class="small">обычно слой ближе к середине</text>
+  <path d="M632 235H690" class="accent"/>
+
+  <rect x="704" y="164" width="218" height="142" class="boxB"/>
+  <text x="730" y="205" class="h">Probe</text>
+  <text x="730" y="236" class="p">Обновляет оценку</text>
+  <text x="730" y="260" class="p">для каждого токена</text>
+  <text x="730" y="284" class="small">выдаёт logit / сигнал</text>
+  <path d="M922 235H980" class="accent"/>
+
+  <path d="M993 235V352H852V389" class="arrow"/>
+  <path d="M993 235V352H1076V389" class="accent"/>
+
+  <rect x="708" y="405" width="288" height="142" class="box"/>
+  <text x="734" y="447" class="h">Сигнал ниже порога</text>
+  <text x="734" y="479" class="p">Поток продолжается</text>
+  <text x="734" y="503" class="p">под остальными проверками</text>
+  <text x="734" y="527" class="small">это не отключает другие слои</text>
+
+  <rect x="1018" y="405" width="218" height="142" class="boxB"/>
+  <text x="1044" y="447" class="h">Порог превышен</text>
+  <text x="1044" y="479" class="p">Пауза выдачи</text>
+  <text x="1044" y="503" class="p">и вызова инструмента</text>
+  <text x="1044" y="527" class="small">дальше — итоговая проверка</text>
+
+  <rect x="66" y="405" width="598" height="142" fill="#17283a" stroke="#2b465d" rx="18"/>
+  <text x="92" y="447" class="h">Почему это полезно</text>
+  <text x="92" y="479" class="p">Текстовый фильтр может увидеть готовые слова.</text>
+  <text x="92" y="503" class="p">Probe способен дать сигнал до конца ответа.</text>
+  <text x="92" y="527" class="p">Сигнал запускает проверку, но сам не доказывает нарушение.</text>
+
+  <rect x="66" y="590" width="1170" height="48" fill="#15283a" stroke="#2b465d" rx="12"/>
+  <text x="88" y="620" class="small">Опубликованная методика: residual-stream vector → probe → score на каждом токене → порог → пауза и проверка. Веса и пороги в источнике не раскрыты.</text>
+</svg>
