@@ -1,27 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="527" viewBox="0 0 760 527" role="img" aria-labelledby="title desc">
-  <title id="title">Почему нельзя перемножать две полноты</title>
-  <desc id="desc">На одних и тех же ста примерах проверка A распознаёт девяносто случаев, Б восемьдесят. Если восемьдесят случаев Б входят в A, общий результат равен восьмидесяти. Когда ошибки не пересекаются, обе проверки распознают семьдесят общих случаев.</desc>
-  <style>
-    text{font:22px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:24px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.key{font-weight:700;fill:#07665e}.band{fill:#e0e9ee}.one{fill:#22516a}.two{fill:#11766a}
-  </style>
-  <rect width="760" height="527" fill="#f5f8fa"/>
-  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
-  <text x="52" y="51" text-anchor="middle" class="id">08</text>
-  <text x="94" y="54" class="title">Те же проценты, разный итог</text>
-  <text x="30" y="98" class="note">Учебный пример · Обе проверки видят одни и те же 100 случаев.</text>
-  <text x="30" y="151" class="head">Случаи Б целиком входят в А</text>
-  <text x="730" y="151" text-anchor="end" class="key">Общих: 80</text>
-  <text x="30" y="201">А</text><text x="30" y="244">Б</text>
-  <rect x="76" y="175" width="650" height="34" class="band"/><rect x="76" y="175" width="585" height="34" class="one"/>
-  <rect x="76" y="218" width="650" height="34" class="band"/><rect x="76" y="218" width="520" height="34" class="two"/>
-  <text x="90" y="200" class="id">1–90</text><text x="90" y="243" class="id">1–80</text>
-  <path d="M76 260V270H596V260" stroke="#07665e" stroke-width="3" fill="none"/>
-  <text x="30" y="327" class="head">У каждой проверки свои пропуски</text>
-  <text x="730" y="327" text-anchor="end" class="key">Общих: 70</text>
-  <text x="30" y="377">А</text><text x="30" y="420">Б</text>
-  <rect x="76" y="351" width="650" height="34" class="band"/><rect x="76" y="351" width="585" height="34" class="one"/>
-  <rect x="76" y="394" width="650" height="34" class="band"/><rect x="206" y="394" width="520" height="34" class="two"/>
-  <text x="90" y="376" class="id">1–90</text><text x="220" y="419" class="id">21–100</text>
-  <path d="M206 436V446H661V436" stroke="#07665e" stroke-width="3" fill="none"/>
-  <text x="30" y="495" class="note">Полосы показывают найденные случаи. Под скобкой они совпадают.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="635" viewBox="0 0 640 508" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Где проверки совпали</title>
+  <desc id="desc">Всего 100 целевых примеров. А всегда находит с 1-го по 90-й. Если Б распознаёт с 1-го по 80-й, совпадений 80. Если Б распознаёт с 21-го по 100-й, совпадений 70.</desc>
+  <style>text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+  <rect x="0" y="0" width="640" height="508" fill="#f7f6ef"/>
+  <path d="M28 36H47l6 -10 9 20 6 -10H85" stroke="#00685f" stroke-width="3" fill="none"/>
+  <text x="99" y="42" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">ПОЛНОТА ПРОВЕРОК   /   ПРИМЕР</text>
+  <text x="612" y="42" font-size="19" fill="#00685f" font-weight="700" text-anchor="end" class="mono" letter-spacing="0.7">РИС. 08</text>
+  <path d="M28 63H612" stroke="#799390" stroke-width="1.5" fill="none"/>
+  <text x="28" y="114" font-size="38" fill="#132f39" font-weight="700" letter-spacing="-0.7">Где проверки совпали</text>
+  <text x="28" y="157" font-size="24" fill="#435c62">А находит 90 случаев из 100. Б находит 80.</text>
+  <text x="28" y="209" font-size="19" fill="#435c62" font-weight="700" class="mono" letter-spacing="0.7">ОПЫТ 1</text>
+  <text x="612" y="209" font-size="25" fill="#00685f" font-weight="700" text-anchor="end">80 совпадений</text>
+  <text x="28" y="251" font-size="24" fill="#132f39" font-weight="700">А</text>
+  <rect x="61" y="226" width="550" height="34" fill="#dbe3df"/>
+  <rect x="61.0" y="226" width="495.0" height="34" fill="#132f39"/>
+  <text x="71.0" y="251" font-size="23" fill="#ffffff" font-weight="700">1–90</text>
+  <path d="M116 254v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M171 254v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M226 254v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M281 254v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M336 254v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M391 254v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M446 254v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M501 254v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M556 254v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <text x="28" y="292" font-size="24" fill="#00685f" font-weight="700">Б</text>
+  <rect x="61" y="267" width="550" height="34" fill="#dbe3df"/>
+  <rect x="61.0" y="267" width="440.0" height="34" fill="#00685f"/>
+  <text x="71.0" y="292" font-size="23" fill="#ffffff" font-weight="700">1–80</text>
+  <path d="M116 295v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M171 295v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M226 295v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M281 295v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M336 295v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M391 295v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M446 295v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M501 295v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M556 295v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M61.0 309v10h440.0v-10" stroke="#00685f" stroke-width="3" fill="none"/>
+  <text x="28" y="364" font-size="19" fill="#435c62" font-weight="700" class="mono" letter-spacing="0.7">ОПЫТ 2</text>
+  <text x="612" y="364" font-size="25" fill="#00685f" font-weight="700" text-anchor="end">70 совпадений</text>
+  <text x="28" y="406" font-size="24" fill="#132f39" font-weight="700">А</text>
+  <rect x="61" y="381" width="550" height="34" fill="#dbe3df"/>
+  <rect x="61.0" y="381" width="495.0" height="34" fill="#132f39"/>
+  <text x="71.0" y="406" font-size="23" fill="#ffffff" font-weight="700">1–90</text>
+  <path d="M116 409v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M171 409v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M226 409v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M281 409v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M336 409v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M391 409v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M446 409v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M501 409v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M556 409v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <text x="28" y="447" font-size="24" fill="#00685f" font-weight="700">Б</text>
+  <rect x="61" y="422" width="550" height="34" fill="#dbe3df"/>
+  <rect x="171.0" y="422" width="440.0" height="34" fill="#00685f"/>
+  <text x="181.0" y="447" font-size="23" fill="#ffffff" font-weight="700">21–100</text>
+  <path d="M116 450v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M171 450v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M226 450v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M281 450v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M336 450v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M391 450v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M446 450v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M501 450v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M556 450v6" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M171.0 464v10h385.0v-10" stroke="#00685f" stroke-width="3" fill="none"/>
 </svg>

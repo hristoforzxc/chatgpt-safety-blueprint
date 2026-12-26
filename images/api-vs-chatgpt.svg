@@ -1,30 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="632" viewBox="0 0 760 632" role="img" aria-labelledby="title desc">
-  <title id="title">Как получить и проверить результат модерации</title>
-  <desc id="desc">Классификация без генерации идёт через POST /v1/moderations. Для получения оценок вместе с генерацией в запрос добавляют moderation.model, проверяют ошибки на входе и выходе. В приложении выбирают правило для соответствующего результата. Так описан режим получения оценок в руководстве API.</desc>
-  <style>
-    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:25px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.box{fill:#fff;stroke:#98b3bf;stroke-width:1.5}.code{font:22px Consolas,monospace;fill:#07665e}.key{fill:#07665e;font-weight:700}
-  </style>
-  <rect width="760" height="632" fill="#f5f8fa"/>
-  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
-  <text x="52" y="51" text-anchor="middle" class="id">11</text>
-  <text x="94" y="54" class="title">Модерация в приложении</text>
-  <text x="30" y="98" class="note">Пример из руководства: нужны оценки. Внутренние проверки ChatGPT</text>
-  <text x="30" y="126" class="note">по этим полям определить нельзя.</text>
-  <text x="30" y="176" class="head">1. Выберите, что проверять</text>
-  <rect x="28" y="198" width="340" height="131" rx="7" class="box"/>
-  <text x="46" y="234" class="key">Готовый материал</text>
-  <text x="46" y="269" class="code">POST /v1/moderations</text>
-  <text x="46" y="305">Без генерации ответа</text>
-  <rect x="392" y="198" width="340" height="131" rx="7" class="box"/>
-  <text x="410" y="234" class="key">Вход и новый ответ</text>
-  <text x="410" y="269" class="code">moderation.model</text>
-  <text x="410" y="305">В запросе на генерацию</text>
-  <text x="30" y="379" class="head">2. Убедитесь, что оценка есть</text>
-  <text x="30" y="413">Проверьте статус запроса. Для встроенной модерации</text>
-  <text x="30" y="443">ищите ошибки отдельно на входе и на выходе.</text>
-  <path d="M28 470H732" stroke="#b3c7d0"/>
-  <text x="30" y="510" class="head">3. Примените правила приложения</text>
-  <text x="30" y="544">Учитывайте флаги, категории и типы входных данных.</text>
-  <rect x="28" y="565" width="704" height="47" rx="6" fill="#dcefeb"/>
-  <text x="46" y="596" class="key">При стриминге оценки придут после полного ответа.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="725" viewBox="0 0 640 580" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Флаг для нужного ответа</title>
+  <desc id="desc">В отдельной проверке материала найдите results[i].flagged, в Responses — moderation.output.flagged. Для третьего варианта Chat Completions нужен moderation.output.results[2].flagged. Ошибка или отсутствие результата не равнозначны false.</desc>
+  <style>text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+  <rect x="0" y="0" width="640" height="580" fill="#f7f6ef"/>
+  <path d="M28 36H47l6 -10 9 20 6 -10H85" stroke="#00685f" stroke-width="3" fill="none"/>
+  <text x="99" y="42" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">MODERATION API   /   ОТВЕТ JSON</text>
+  <text x="612" y="42" font-size="19" fill="#00685f" font-weight="700" text-anchor="end" class="mono" letter-spacing="0.7">РИС. 11</text>
+  <path d="M28 63H612" stroke="#799390" stroke-width="1.5" fill="none"/>
+  <text x="28" y="114" font-size="38" fill="#132f39" font-weight="700" letter-spacing="-0.7">Флаг для нужного ответа</text>
+  <text x="28" y="167" font-size="26" fill="#00685f" font-weight="700">Moderations</text>
+  <text x="611" y="167" font-size="23" fill="#435c62" text-anchor="end">Готовый материал</text>
+  <path d="M34 184v21h26" stroke="#00685f" stroke-width="2.5" fill="none"/>
+  <text x="75" y="213" font-size="23" fill="#132f39" class="mono">results[i].flagged</text>
+  <path d="M28 238H612" stroke="#b8c9c4" stroke-width="1.5" fill="none"/>
+  <text x="28" y="268" font-size="26" fill="#00685f" font-weight="700">Responses</text>
+  <text x="611" y="268" font-size="23" fill="#435c62" text-anchor="end">Текст ответа</text>
+  <path d="M34 285v21h26" stroke="#00685f" stroke-width="2.5" fill="none"/>
+  <text x="75" y="314" font-size="23" fill="#132f39" class="mono">moderation.output.flagged</text>
+  <path d="M28 339H612" stroke="#b8c9c4" stroke-width="1.5" fill="none"/>
+  <text x="28" y="369" font-size="26" fill="#00685f" font-weight="700">Chat Completions</text>
+  <text x="611" y="369" font-size="23" fill="#435c62" text-anchor="end">Третий вариант</text>
+  <path d="M34 386v21h26" stroke="#00685f" stroke-width="2.5" fill="none"/>
+  <text x="75" y="415" font-size="23" fill="#132f39" class="mono">moderation.output.results<tspan font-weight="700" fill="#ac381e" text-decoration="underline">[2]</tspan>.flagged</text>
+  <text x="75" y="456" font-size="22" fill="#435c62">Отсчёт начинается с нуля.</text>
+  <rect x="0" y="484" width="640" height="96" fill="#f6dfcf"/>
+  <rect x="28" y="511" width="17" height="17" fill="#ac381e"/>
+  <text x="64" y="528" font-size="26" fill="#ac381e" font-weight="700">Ошибка или отсутствие оценки</text>
+  <text x="64" y="561" font-size="22" fill="#132f39">Флаг неизвестен. Оставьте текст в черновиках.</text>
 </svg>

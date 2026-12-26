@@ -1,0 +1,6 @@
+card,table,classifier,Bio Recall,Cyber Recall,source
+gpt-6-2-astra-sol,11,6.2 Astra First-stage Classifiers (Activation OR Topical),98.20%,92.13%,https://deploymentsafety.openai.com/gpt-6-2-astra-sol#misuse-monitor-performance
+gpt-6-2-astra-sol,11,6.2 Sol First-stage Classifiers (Activation OR Topical),98.20%,96.48%,https://deploymentsafety.openai.com/gpt-6-2-astra-sol#misuse-monitor-performance
+gpt-6-2-astra-sol,11,Safety Reasoner,96%,91.8%,https://deploymentsafety.openai.com/gpt-6-2-astra-sol#misuse-monitor-performance
+gpt-6-3-astra,12,GPT-6.3 Astra First-stage Classifiers (Activation OR Topical),98.80%,92.75%,https://deploymentsafety.openai.com/gpt-6-3-astra#misuse-monitor-performance
+gpt-6-3-astra,12,Safety Reasoner,92.0%,93.7%,https://deploymentsafety.openai.com/gpt-6-3-astra#misuse-monitor-performance

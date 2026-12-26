@@ -1,36 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="546" viewBox="0 0 760 546" role="img" aria-labelledby="title desc">
-  <title id="title">Две разные сводки</title>
-  <desc id="desc">При сжатии контекста сводка передаёт ход одной задачи в следующее окно. В редкой ситуации высокого риска сводка безопасности может дать сведения о предыдущем разговоре в другом чате. Для неё ограничены назначение и срок использования.</desc>
-  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#07665e"/></marker></defs>
-  <style>
-    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:25px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.box{fill:#fff;stroke:#98b3bf;stroke-width:1.5}.flow{fill:none;stroke:#07665e;stroke-width:3;marker-end:url(#arr)}.key{fill:#07665e;font-weight:700}
-  </style>
-  <rect width="760" height="546" fill="#f5f8fa"/>
-  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
-  <text x="52" y="51" text-anchor="middle" class="id">10</text>
-  <text x="94" y="54" class="title">Две сводки с разной задачей</text>
-  <text x="30" y="115" class="head">Сжатие контекста · Одна длинная задача</text>
-  <rect x="28" y="142" width="195" height="85" rx="7" class="box"/>
-  <rect x="268" y="142" width="224" height="85" rx="7" fill="#dcefeb"/>
-  <rect x="537" y="142" width="195" height="85" rx="7" class="box"/>
-  <path d="M223 185H265" class="flow"/><path d="M492 185H534" class="flow"/>
-  <g text-anchor="middle">
-    <text x="126" y="178">Прежнее</text><text x="126" y="206">окно</text>
-    <text x="380" y="178" class="key">Что сделано</text><text x="380" y="206" class="key">и что осталось</text>
-    <text x="634" y="178">Следующее</text><text x="634" y="206">окно</text>
-  </g>
-  <text x="30" y="263" class="note">Цель: продолжить работу, когда вся история уже не помещается.</text>
-  <path d="M28 291H732" stroke="#b3c7d0"/>
-  <text x="30" y="335" class="head">Сводка безопасности · Редкий случай высокого риска</text>
-  <rect x="28" y="362" width="195" height="85" rx="7" class="box"/>
-  <rect x="268" y="362" width="224" height="85" rx="7" fill="#dcefeb"/>
-  <rect x="537" y="362" width="195" height="85" rx="7" class="box"/>
-  <path d="M223 405H265" class="flow"/><path d="M492 405H534" class="flow"/>
-  <g text-anchor="middle">
-    <text x="126" y="398">Ранний</text><text x="126" y="426">разговор</text>
-    <text x="380" y="398" class="key">Краткая запись</text><text x="380" y="426" class="key">о риске</text>
-    <text x="634" y="398">Связанный</text><text x="634" y="426">разговор</text>
-  </g>
-  <text x="30" y="485" class="note">Цель: учесть серьёзную угрозу в подходящем контексте.</text>
-  <text x="30" y="514" class="note">Точный срок хранения в майской публикации не указан.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="630" viewBox="0 0 640 504" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Что сохраняет сводка</title>
+  <desc id="desc">Рабочая сводка помогает продолжить одну длинную задачу. В редких случаях сведения о серьёзном риске для человека или окружающих могут пригодиться в другом связанном разговоре.</desc>
+  <style>text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+  <rect x="0" y="0" width="640" height="504" fill="#f7f6ef"/>
+  <path d="M28 36H47l6 -10 9 20 6 -10H85" stroke="#00685f" stroke-width="3" fill="none"/>
+  <text x="99" y="42" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">КОНТЕКСТ   /   ДВА ВИДА СВОДОК</text>
+  <text x="612" y="42" font-size="19" fill="#00685f" font-weight="700" text-anchor="end" class="mono" letter-spacing="0.7">РИС. 10</text>
+  <path d="M28 63H612" stroke="#799390" stroke-width="1.5" fill="none"/>
+  <text x="28" y="114" font-size="38" fill="#132f39" font-weight="700" letter-spacing="-0.7">Что сохраняет сводка</text>
+  <text x="28" y="160" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">ОДНА ЗАДАЧА</text>
+  <text x="28" y="195" font-size="23" fill="#132f39">Когда история перестаёт помещаться в окно</text>
+  <rect x="28" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="45" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="62" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="79" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="96" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="113" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="130" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="147" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="164" y="225" width="12" height="35" fill="#132f39"/>
+  <path d="M185 242H223" stroke="#00685f" stroke-width="3" fill="none"/>
+  <path d="M230 242l-13 -7v14z" stroke="#00685f" stroke-width="0" fill="#00685f"/>
+  <rect x="235" y="217" width="166" height="50" fill="#d5ebe3"/>
+  <text x="318" y="250" font-size="24" fill="#00685f" font-weight="700" text-anchor="middle">Сводка</text>
+  <path d="M405 242H452" stroke="#00685f" stroke-width="3" fill="none"/>
+  <path d="M458 242l-13 -7v14z" stroke="#00685f" stroke-width="0" fill="#00685f"/>
+  <rect x="463" y="225" width="12" height="35" fill="#00685f"/>
+  <rect x="480" y="225" width="12" height="35" fill="#00685f"/>
+  <rect x="497" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="514" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="531" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="548" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="565" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="582" y="225" width="12" height="35" fill="#132f39"/>
+  <rect x="599" y="225" width="12" height="35" fill="#132f39"/>
+  <text x="28" y="299" font-size="22" fill="#435c62">Ход работы</text>
+  <text x="612" y="299" font-size="22" fill="#435c62" text-anchor="end">Следующее окно</text>
+  <path d="M28 326H612" stroke="#b8c9c4" stroke-width="1.5" fill="none"/>
+  <text x="28" y="364" font-size="19" fill="#ac381e" font-weight="700" class="mono" letter-spacing="0.7">СВЯЗАННЫЕ ЧАТЫ   /   РЕДКИЕ СЛУЧАИ</text>
+  <text x="28" y="399" font-size="23" fill="#132f39">При серьёзной угрозе себе или окружающим</text>
+  <text x="28" y="459" font-size="25" fill="#132f39" font-weight="700">Чат А</text>
+  <path d="M107 451H158" stroke="#ac381e" stroke-width="3" fill="none"/>
+  <path d="M165 451l-13 -7v14z" stroke="#ac381e" stroke-width="0" fill="#ac381e"/>
+  <rect x="171" y="425" width="298" height="50" fill="#f6dfcf"/>
+  <text x="320" y="458" font-size="24" fill="#ac381e" font-weight="700" text-anchor="middle">Сводка безопасности</text>
+  <path d="M475 451H521" stroke="#ac381e" stroke-width="3" fill="none"/>
+  <path d="M528 451l-13 -7v14z" stroke="#ac381e" stroke-width="0" fill="#ac381e"/>
+  <text x="612" y="459" font-size="25" fill="#132f39" font-weight="700" text-anchor="end">Чат Б</text>
 </svg>

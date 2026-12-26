@@ -1,39 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="638" viewBox="0 0 760 638" role="img" aria-labelledby="title desc">
-  <title id="title">Что добавляет каждый уровень внутренней проверки действий агента</title>
-  <desc id="desc">L0 выделяет сигналы по активациям. L1 видит текущее окно контекста агента и его действия. L2 при наличии полной записи восстанавливает задачу по нескольким окнам. L3 привлекает другие журналы и сравнивает случаи. Не каждая задача проходит все уровни.</desc>
-  <style>
-    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:25px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.level{fill:#07665e;font-weight:700}.hit{fill:#07665e}.past{fill:#beded9}.opt{fill:#fff;stroke:#07665e;stroke-width:2;stroke-dasharray:5 4}
-  </style>
-  <rect width="760" height="638" fill="#f5f8fa"/>
-  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
-  <text x="52" y="51" text-anchor="middle" class="id">09</text>
-  <text x="94" y="54" class="title">Как расследуют действия агента</text>
-  <text x="30" y="98" class="note">Какие данные видит каждый уровень · OpenAI, октябрь 2026 года</text>
-  <path d="M28 123H732 M28 228H732 M28 333H732 M28 438H732 M28 543H732" stroke="#b3c7d0"/>
-  <text x="30" y="162" class="level">L0</text>
-  <g class="past"><rect x="86" y="163" width="14" height="28"/><rect x="106" y="149" width="14" height="42"/><rect x="146" y="167" width="14" height="24"/><rect x="166" y="155" width="14" height="36"/></g>
-  <rect x="126" y="138" width="14" height="53" class="hit"/>
-  <text x="210" y="162" class="head">Сигнал по активациям</text>
-  <text x="210" y="196">Классификатор отбирает случаи для проверки.</text>
-  <text x="30" y="267" class="level">L1</text>
-  <rect x="86" y="253" width="94" height="54" rx="4" class="hit"/>
-  <path d="M98 266H168 M98 279H161 M98 292H147" stroke="#fff" stroke-width="3"/>
-  <text x="210" y="265" class="head">Одно окно контекста</text>
-  <text x="210" y="293">Проверяющая модель видит недавний диалог,</text>
-  <text x="210" y="319">ход рассуждений и вызовы инструментов.</text>
-  <text x="30" y="372" class="level">L2</text>
-  <rect x="86" y="355" width="67" height="44" rx="3" class="opt"/>
-  <rect x="99" y="366" width="67" height="44" rx="3" class="past"/>
-  <rect x="112" y="377" width="67" height="44" rx="3" class="hit"/>
-  <text x="210" y="370" class="head">Задача в целом</text>
-  <text x="210" y="398">Агент проверяет цель и, если запись доступна,</text>
-  <text x="210" y="424">сопоставляет несколько окон контекста.</text>
-  <text x="30" y="477" class="level">L3</text>
-  <path d="M95 471L136 504L171 462 M95 471L171 462" fill="none" stroke="#07665e" stroke-width="3"/>
-  <g class="hit"><circle cx="95" cy="471" r="10"/><circle cx="136" cy="504" r="10"/><circle cx="171" cy="462" r="10"/></g>
-  <text x="210" y="475" class="head">Данные вне разговора</text>
-  <text x="210" y="503">К разбору подключают журналы систем,</text>
-  <text x="210" y="529">телеметрию и материалы других случаев.</text>
-  <text x="30" y="581" class="note">Набор уровней зависит от задачи. Внутреннюю проверку OpenAI</text>
-  <text x="30" y="610" class="note">нельзя считать маршрутом каждого чата.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="815" viewBox="0 0 640 652" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Что видит проверяющий</title>
+  <desc id="desc">Во внутренней системе OpenAI L0 использует активации, L1 видит текущее окно, L2 восстанавливает задание, а L3 может привлечь данные других систем. Отдельные уровни могут пропускать.</desc>
+  <style>text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+  <rect x="0" y="0" width="640" height="652" fill="#f7f6ef"/>
+  <path d="M28 36H47l6 -10 9 20 6 -10H85" stroke="#00685f" stroke-width="3" fill="none"/>
+  <text x="99" y="42" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">ВНУТРИ OPENAI   /   ОКТЯБРЬ 2026</text>
+  <text x="612" y="42" font-size="19" fill="#00685f" font-weight="700" text-anchor="end" class="mono" letter-spacing="0.7">РИС. 09</text>
+  <path d="M28 63H612" stroke="#799390" stroke-width="1.5" fill="none"/>
+  <text x="28" y="114" font-size="38" fill="#132f39" font-weight="700" letter-spacing="-0.7">Что видит проверяющий</text>
+  <text x="28" y="167" font-size="30" fill="#00685f" font-weight="700" class="mono">L0</text>
+  <text x="126" y="167" font-size="27" fill="#132f39" font-weight="700">Активации модели</text>
+  <text x="126" y="201" font-size="22" fill="#132f39">Классификатор отбирает случаи</text>
+  <text x="126" y="233" font-size="22" fill="#132f39">для дальнейшей проверки.</text>
+  <path d="M28 204h15l7 -15 10 29 10 -22 7 8h20" stroke="#00685f" stroke-width="3" fill="none"/>
+  <path d="M28 243H612" stroke="#b8c9c4" stroke-width="1.5" fill="none"/>
+  <text x="28" y="279" font-size="30" fill="#00685f" font-weight="700" class="mono">L1</text>
+  <text x="126" y="279" font-size="27" fill="#132f39" font-weight="700">Текущее окно</text>
+  <text x="126" y="313" font-size="22" fill="#132f39">Видны недавние реплики, рассуждения</text>
+  <text x="126" y="345" font-size="22" fill="#132f39">и вызовы инструментов.</text>
+  <rect x="28" y="296" width="48" height="31" fill="#00685f"/>
+  <path d="M35 306H67" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M35 315H56" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M28 355H612" stroke="#b8c9c4" stroke-width="1.5" fill="none"/>
+  <text x="28" y="391" font-size="30" fill="#00685f" font-weight="700" class="mono">L2</text>
+  <text x="126" y="391" font-size="27" fill="#132f39" font-weight="700">Исходное задание</text>
+  <text x="126" y="425" font-size="22" fill="#132f39">Проверяющий может сопоставить</text>
+  <text x="126" y="457" font-size="22" fill="#132f39">несколько окон по полной записи.</text>
+  <rect x="28" y="408" width="48" height="31" fill="#91bab2"/>
+  <path d="M35 418H67" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M35 427H56" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <rect x="39" y="415" width="48" height="31" fill="#509289"/>
+  <path d="M46 425H78" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M46 434H67" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <rect x="50" y="422" width="48" height="31" fill="#00685f"/>
+  <path d="M57 432H89" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M57 441H78" stroke="#f7f6ef" stroke-width="2" fill="none"/>
+  <path d="M28 467H612" stroke="#b8c9c4" stroke-width="1.5" fill="none"/>
+  <text x="28" y="503" font-size="30" fill="#00685f" font-weight="700" class="mono">L3</text>
+  <text x="126" y="503" font-size="27" fill="#132f39" font-weight="700">Внешние данные</text>
+  <text x="126" y="537" font-size="22" fill="#132f39">Журналы других систем помогают</text>
+  <text x="126" y="569" font-size="22" fill="#132f39">проверить последствия действия.</text>
+  <path d="M34 526l27 31 29 -33Z" stroke="#00685f" stroke-width="2" fill="none"/>
+  <circle cx="34" cy="526" r="6" fill="#00685f" stroke="none" stroke-width="2"/>
+  <circle cx="61" cy="557" r="6" fill="#00685f" stroke="none" stroke-width="2"/>
+  <circle cx="90" cy="524" r="6" fill="#00685f" stroke="none" stroke-width="2"/>
+  <rect x="0" y="597" width="640" height="55" fill="#d5ebe3"/>
+  <text x="28" y="632" font-size="23" fill="#00685f" font-weight="700">Набор уровней зависит от задачи.</text>
 </svg>

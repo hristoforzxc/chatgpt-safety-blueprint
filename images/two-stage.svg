@@ -1,37 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="578" viewBox="0 0 760 578" role="img" aria-labelledby="title desc">
-  <title id="title">Как отбирают ответы для Safety Reasoner</title>
-  <desc id="desc">У двухступенчатого монитора Bio и Cyber достаточно сигнала любого тематического классификатора. Safety Reasoner проверяет сгенерированный ответ по таксономии угроз. Ответы высокого риска блокируют. Отсутствие сигнала этой ветки не гарантирует показ ответа.</desc>
-  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#07665e"/></marker></defs>
-  <style>
-    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:25px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.box{fill:#fff;stroke:#98b3bf;stroke-width:1.5}.flow{fill:none;stroke:#07665e;stroke-width:3;marker-end:url(#arr)}.key{fill:#07665e;font-weight:700}
-  </style>
-  <rect width="760" height="578" fill="#f5f8fa"/>
-  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
-  <text x="52" y="51" text-anchor="middle" class="id">03</text>
-  <text x="94" y="54" class="title">От темы к оценке ответа</text>
-  <text x="30" y="98" class="note">Bio и Cyber · GPT-6.2 Astra/Sol и GPT-6.3 Astra · § 2.2.4.2</text>
-  <g text-anchor="middle">
-    <rect x="28" y="125" width="340" height="89" rx="7" class="box"/>
-    <text x="198" y="160" class="head">Тематический сигнал</text>
-    <text x="198" y="192">По активациям модели</text>
-    <rect x="392" y="125" width="340" height="89" rx="7" class="box"/>
-    <text x="562" y="160" class="head">Тематический сигнал</text>
-    <text x="562" y="192">От другого классификатора</text>
-    <path d="M198 214V239H562V214" fill="none" stroke="#07665e" stroke-width="3"/>
-    <path d="M380 239V272" class="flow"/>
-    <rect x="135" y="275" width="490" height="60" rx="7" fill="#dcefeb"/>
-    <text x="380" y="313" class="head">Есть хотя бы один сигнал?</text>
-    <path d="M260 335V354H165V389" class="flow"/>
-    <path d="M500 335V354H535V389" class="flow"/>
-    <text x="202" y="381" class="key">Нет</text><text x="567" y="381" class="key">Да</text>
-    <rect x="28" y="392" width="274" height="123" rx="7" class="box"/>
-    <text x="165" y="429" class="head">По этому условию</text>
-    <text x="165" y="461">вторую проверку</text>
-    <text x="165" y="492">не запускают</text>
-    <rect x="338" y="392" width="394" height="123" rx="7" class="box"/>
-    <text x="535" y="429" class="head">Safety Reasoner</text>
-    <text x="535" y="461">Сверяет сгенерированный ответ</text>
-    <text x="535" y="492">с критериями угроз</text>
-  </g>
-  <text x="30" y="552" class="note">Ответ блокируют, если Safety Reasoner считает риск высоким.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="665" viewBox="0 0 640 532" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Как отбирают ответы</title>
+  <desc id="desc">У GPT-6.2 Astra/Sol и GPT-6.3 Astra любой из тематических классификаторов может передать ответ в Safety Reasoner. Ответ высокого риска система блокирует.</desc>
+  <style>text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+  <rect x="0" y="0" width="640" height="532" fill="#f7f6ef"/>
+  <path d="M28 36H47l6 -10 9 20 6 -10H85" stroke="#00685f" stroke-width="3" fill="none"/>
+  <text x="99" y="42" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">BIO И CYBER   /   § 2.2.4.2</text>
+  <text x="612" y="42" font-size="19" fill="#00685f" font-weight="700" text-anchor="end" class="mono" letter-spacing="0.7">РИС. 03</text>
+  <path d="M28 63H612" stroke="#799390" stroke-width="1.5" fill="none"/>
+  <text x="28" y="114" font-size="38" fill="#132f39" font-weight="700" letter-spacing="-0.7">Как отбирают ответы</text>
+  <text x="28" y="161" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">1  /  СВЯЗЬ С ТЕМОЙ</text>
+  <rect x="28" y="181" width="282" height="83" fill="#d5ebe3"/>
+  <text x="169" y="216" font-size="23" fill="#00685f" font-weight="700" text-anchor="middle">Классификатор</text>
+  <text x="169" y="245" font-size="23" fill="#00685f" font-weight="700" text-anchor="middle">активаций</text>
+  <rect x="330" y="181" width="282" height="83" fill="#d5ebe3"/>
+  <text x="471" y="216" font-size="23" fill="#00685f" font-weight="700" text-anchor="middle">Другие тематические</text>
+  <text x="471" y="245" font-size="23" fill="#00685f" font-weight="700" text-anchor="middle">классификаторы</text>
+  <path d="M169 264V292H471V264" stroke="#00685f" stroke-width="3" fill="none"/>
+  <circle cx="320" cy="292" r="5" fill="#00685f" stroke="none" stroke-width="2"/>
+  <path d="M320 292V359" stroke="#00685f" stroke-width="3" fill="none"/>
+  <path d="M320 367l-7 -13h14z" stroke="#00685f" stroke-width="0" fill="#00685f"/>
+  <text x="337" y="330" font-size="22" fill="#00685f" font-weight="700">Хотя бы один сигнал</text>
+  <text x="28" y="395" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">2  /  ОЦЕНКА РИСКА</text>
+  <text x="28" y="435" font-size="23" fill="#132f39">Safety Reasoner сверяет ответ с перечнем угроз.</text>
+  <path d="M28 456H612" stroke="#b8c9c4" stroke-width="1.5" fill="none"/>
+  <rect x="28" y="483" width="19" height="19" fill="#ac381e"/>
+  <text x="65" y="502" font-size="26" fill="#ac381e" font-weight="700">Высокий риск — ответ блокируют.</text>
 </svg>

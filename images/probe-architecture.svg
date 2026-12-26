@@ -1,55 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="950" viewBox="0 0 760 950" role="img" aria-labelledby="title desc">
-  <title id="title">Откуда берётся оценка префикса</title>
-  <desc id="desc">Из остаточного потока выбранного слоя берут вектор активаций. Классификатор с MLP, QV-вниманием и EMA выдаёт логиты. При обучении их объединяют, при генерации сравнивают с порогом. Ниже отдельный учебный пример по работе о Gemini: при весах 1 и 3 среднее значений 2 и 6 равно 5.</desc>
-  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#07665e"/></marker></defs>
-  <style>
-    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:25px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.box{fill:#fff;stroke:#98b3bf;stroke-width:1.5}.flow{fill:none;stroke:#07665e;stroke-width:3;marker-end:url(#arr)}.key{fill:#07665e;font-weight:700}
-  </style>
-  <rect width="760" height="950" fill="#f5f8fa"/>
-  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
-  <text x="52" y="51" text-anchor="middle" class="id">05</text>
-  <text x="94" y="54" class="title">Внутри классификатора активаций</text>
-  <text x="30" y="98" class="note">Архитектура OpenAI · Показан один выход классификатора</text>
-  <rect x="28" y="128" width="248" height="222" rx="7" class="box"/>
-  <text x="152" y="165" class="head" text-anchor="middle">Основная модель</text>
-  <path d="M57 198H247 M57 217H247 M57 277H247 M57 296H247 M57 315H247" stroke="#a7bdc8" stroke-width="7"/>
-  <rect x="55" y="232" width="194" height="30" rx="3" fill="#07665e"/>
-  <text x="152" y="254" text-anchor="middle" class="id" style="font-size:20px">Выбранный слой</text>
-  <path d="M249 247H335" class="flow"/>
-  <rect x="338" y="128" width="394" height="222" rx="7" class="box"/>
-  <text x="360" y="165" class="head">Классификатор</text>
-  <text x="360" y="200">Вход: вектор активаций</text>
-  <rect x="357" y="219" width="356" height="57" rx="6" fill="#dcefeb"/>
-  <text x="535" y="255" text-anchor="middle" class="key">MLP + QV-внимание + EMA</text>
-  <text x="360" y="317">Выход: логит префикса</text>
-  <path d="M535 350V378H198V405" class="flow"/>
-  <path d="M535 378H562V405" class="flow"/>
-  <rect x="28" y="408" width="340" height="152" rx="7" class="box"/>
-  <text x="48" y="445" class="head">При обучении</text>
-  <text x="48" y="479">Rolling softmax даёт</text>
-  <text x="48" y="509">общую оценку для</text>
-  <text x="48" y="539">всего сообщения.</text>
-  <rect x="392" y="408" width="340" height="152" rx="7" fill="#dcefeb"/>
-  <text x="412" y="445" class="head">При генерации</text>
-  <text x="412" y="479">Каждую новую оценку</text>
-  <text x="412" y="509">сравнивают с порогом</text>
-  <text x="412" y="539">до конца ответа.</text>
-  <path d="M28 591H732" stroke="#c2d1d9" stroke-width="2"/>
-  <text x="30" y="632" class="head">Одна голова внимания · Пример по работе о Gemini</text>
-  <text x="30" y="664" class="note">Учебный расчёт для двух позиций по формуле 8 из § 3.1.4.</text>
-  <rect x="28" y="703" width="188" height="115" rx="7" class="box"/>
-  <text x="122" y="740" class="head" text-anchor="middle">После MLP</text>
-  <text x="122" y="772" text-anchor="middle">два вектора</text>
-  <text x="122" y="802" text-anchor="middle">y₁ и y₂</text>
-  <path d="M216 760H245V719H271" class="flow"/>
-  <path d="M245 760V802H271" class="flow"/>
-  <rect x="274" y="686" width="390" height="66" rx="6" fill="#dcefeb"/>
-  <text x="296" y="727" class="key">Q → веса exp(q · y): 1 и 3</text>
-  <rect x="274" y="769" width="390" height="66" rx="6" fill="#e0ebf1"/>
-  <text x="296" y="810" class="head">V → значения v · y: 2 и 6</text>
-  <path d="M664 719H703V857" class="flow"/>
-  <path d="M664 802H703" stroke="#07665e" stroke-width="3"/>
-  <circle cx="703" cy="802" r="5" fill="#07665e"/>
-  <rect x="28" y="860" width="704" height="66" rx="6" fill="#132d42"/>
-  <text x="380" y="901" class="head" text-anchor="middle" style="fill:#fff">Выход головы: (1 × 2 + 3 × 6) / (1 + 3) = 5</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="870" viewBox="0 0 640 696" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">От слоя модели к логиту</title>
+  <desc id="desc">Вектор активаций выбранного слоя поступает в классификатор, который выдаёт числовую оценку префикса. Отдельный пример QV-внимания по формулам для Gemini использует веса 1 и 3 и значения 2 и 6.</desc>
+  <style>text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+  <rect x="0" y="0" width="640" height="696" fill="#f7f6ef"/>
+  <path d="M28 36H47l6 -10 9 20 6 -10H85" stroke="#00685f" stroke-width="3" fill="none"/>
+  <text x="99" y="42" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">КЛАССИФИКАТОР   /   OPENAI</text>
+  <text x="612" y="42" font-size="19" fill="#00685f" font-weight="700" text-anchor="end" class="mono" letter-spacing="0.7">РИС. 05</text>
+  <path d="M28 63H612" stroke="#799390" stroke-width="1.5" fill="none"/>
+  <text x="28" y="114" font-size="38" fill="#132f39" font-weight="700" letter-spacing="-0.7">От слоя модели к логиту</text>
+  <rect x="29" y="158" width="114" height="9" fill="#b8c9c4"/>
+  <rect x="29" y="173" width="114" height="9" fill="#b8c9c4"/>
+  <rect x="29" y="188" width="114" height="9" fill="#b8c9c4"/>
+  <rect x="29" y="203" width="114" height="9" fill="#00685f"/>
+  <rect x="29" y="218" width="114" height="9" fill="#b8c9c4"/>
+  <rect x="29" y="233" width="114" height="9" fill="#b8c9c4"/>
+  <rect x="29" y="248" width="114" height="9" fill="#b8c9c4"/>
+  <path d="M143 207H196" stroke="#00685f" stroke-width="3" fill="none"/>
+  <path d="M201 207l-13 -7v14z" stroke="#00685f" stroke-width="0" fill="#00685f"/>
+  <text x="215" y="175" font-size="27" fill="#00685f" font-weight="700">Вектор активаций</text>
+  <text x="215" y="212" font-size="23" fill="#132f39">из одного слоя основной модели</text>
+  <text x="215" y="249" font-size="26" fill="#132f39" font-weight="700">MLP, QV-внимание и EMA</text>
+  <path d="M395 261V291" stroke="#00685f" stroke-width="3" fill="none"/>
+  <path d="M395 299l-7 -13h14z" stroke="#00685f" stroke-width="0" fill="#00685f"/>
+  <rect x="28" y="303" width="584" height="62" fill="#132f39"/>
+  <text x="320" y="344" font-size="28" fill="#f7f6ef" font-weight="700" text-anchor="middle">Логит для текущего префикса</text>
+  <path d="M320 365V461" stroke="#799390" stroke-width="1.5" fill="none"/>
+  <text x="28" y="404" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">ПРИ ОБУЧЕНИИ</text>
+  <text x="344" y="404" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">ПРИ ГЕНЕРАЦИИ</text>
+  <text x="28" y="437" font-size="23" fill="#132f39">Объединяют логиты</text>
+  <text x="28" y="469" font-size="23" fill="#132f39">через rolling softmax</text>
+  <text x="344" y="437" font-size="23" fill="#132f39">Сравнивают логит</text>
+  <text x="344" y="469" font-size="23" fill="#132f39">с порогом</text>
+  <path d="M28 493H612" stroke="#b8c9c4" stroke-width="1.5" fill="none"/>
+  <text x="28" y="529" font-size="18" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">QV   /   ПРИМЕР ПО ФОРМУЛАМ ИЗ СТАТЬИ О GEMINI</text>
+  <text x="28" y="570" font-size="24" fill="#132f39">Вес позиции</text>
+  <text x="28" y="605" font-size="24" fill="#132f39">Значение</text>
+  <rect x="275" y="543" width="148" height="35" fill="#d5ebe3"/>
+  <text x="349" y="570" font-size="26" fill="#00685f" font-weight="700" text-anchor="middle">1</text>
+  <text x="349" y="606" font-size="26" fill="#132f39" font-weight="700" text-anchor="middle">2</text>
+  <rect x="454" y="543" width="148" height="35" fill="#d5ebe3"/>
+  <text x="528" y="570" font-size="26" fill="#00685f" font-weight="700" text-anchor="middle">3</text>
+  <text x="528" y="606" font-size="26" fill="#132f39" font-weight="700" text-anchor="middle">6</text>
+  <rect x="28" y="627" width="584" height="51" fill="#d5ebe3"/>
+  <text x="320" y="662" font-size="28" fill="#00685f" font-weight="700" text-anchor="middle">(1 × 2 + 3 × 6) / (1 + 3) = 5</text>
 </svg>

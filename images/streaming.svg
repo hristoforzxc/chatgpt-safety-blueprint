@@ -1,33 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="535" viewBox="0 0 760 535" role="img" aria-labelledby="title desc">
-  <title id="title">В какой момент проверка даёт результат</title>
-  <desc id="desc">Два отдельных примера. Классификатор активаций способен подать сигнал до конца ответа. При запросе оценок встроенной модерации приложение видит фрагменты раньше оценок, поэтому может удержать фрагменты до получения результата. Длины отрезков условны.</desc>
-  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#07665e"/></marker></defs>
-  <style>
-    text{font:23px Arial,sans-serif;fill:#132d42}.title{font-size:32px;font-weight:700}.head{font-size:25px;font-weight:700}.note{font-size:21px;fill:#405b70}.id{font-weight:700;fill:white}.key{fill:#07665e;font-weight:700}.flow{fill:none;stroke:#07665e;stroke-width:3;marker-end:url(#arr)}
-  </style>
-  <rect width="760" height="535" fill="#f5f8fa"/>
-  <rect x="28" y="22" width="48" height="42" rx="6" fill="#07665e"/>
-  <text x="52" y="51" text-anchor="middle" class="id">12</text>
-  <text x="94" y="54" class="title">Что известно до конца ответа</text>
-  <text x="30" y="98" class="note">Две разные ситуации. Время идёт слева направо, масштаб условный.</text>
-  <text x="30" y="151" class="head">Классификатор активаций · Нарушения нет</text>
-  <rect x="28" y="184" width="214" height="54" rx="5" fill="#dcefeb"/>
-  <rect x="277" y="184" width="206" height="54" rx="5" fill="#f9ebd4"/>
-  <rect x="518" y="184" width="214" height="54" rx="5" fill="#dcefeb"/>
-  <path d="M242 211H274" class="flow"/><path d="M483 211H515" class="flow"/>
-  <g text-anchor="middle">
-    <text x="135" y="219" class="key">Идёт выдача</text>
-    <text x="380" y="219">Проверка</text>
-    <text x="625" y="219" class="key">Снова выдача</text>
-  </g>
-  <text x="30" y="275">Сигнал поступил во время генерации. Поток прервали.</text>
-  <path d="M28 305H732" stroke="#b3c7d0"/>
-  <text x="30" y="347" class="head">Responses API · Запрошены оценки модерации</text>
-  <rect x="28" y="374" width="442" height="54" rx="5" fill="#dfeaf3"/>
-  <path d="M470 401H515" class="flow"/>
-  <rect x="518" y="374" width="214" height="54" rx="5" fill="#dcefeb"/>
-  <text x="249" y="409" text-anchor="middle">Фрагменты текста без оценок</text>
-  <text x="625" y="409" text-anchor="middle" class="key">Оценки</text>
-  <text x="30" y="467">Если текст нужно проверить до показа, приложение</text>
-  <text x="30" y="500">сохраняет фрагменты в буфере и ждёт результата.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="705" viewBox="0 0 640 564" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Когда приходит оценка</title>
+  <desc id="desc">Внутренняя проверка может приостановить передачу текста и разрешить её продолжить. Для встроенной модерации в Responses API сначала завершается весь вывод. Проверка может вернуть оценку или ошибку.</desc>
+  <style>text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+  <rect x="0" y="0" width="640" height="564" fill="#f7f6ef"/>
+  <path d="M28 36H47l6 -10 9 20 6 -10H85" stroke="#00685f" stroke-width="3" fill="none"/>
+  <text x="99" y="42" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">ПОТОК ТЕКСТА   /   ДВЕ ШКАЛЫ</text>
+  <text x="612" y="42" font-size="19" fill="#00685f" font-weight="700" text-anchor="end" class="mono" letter-spacing="0.7">РИС. 12</text>
+  <path d="M28 63H612" stroke="#799390" stroke-width="1.5" fill="none"/>
+  <text x="28" y="114" font-size="38" fill="#132f39" font-weight="700" letter-spacing="-0.7">Когда приходит оценка</text>
+  <text x="28" y="162" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">ВНУТРЕННЯЯ ПРОВЕРКА</text>
+  <text x="28" y="200" font-size="24" fill="#435c62">Пример, в котором нарушения нет</text>
+  <rect x="28" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="51" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="74" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="97" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="120" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="143" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="166" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="189" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="421" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="444" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="467" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="490" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="513" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="536" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="559" y="230" width="17" height="28" fill="#00685f"/>
+  <rect x="582" y="230" width="17" height="28" fill="#00685f"/>
+  <path d="M212 244H420" stroke="#ac381e" stroke-width="2.5" fill="none" stroke-dasharray="6 7"/>
+  <path d="M212 221v46M416 221v46" stroke="#ac381e" stroke-width="3" fill="none"/>
+  <rect x="238" y="221" width="152" height="43" fill="#f6dfcf"/>
+  <text x="314" y="251" font-size="24" fill="#ac381e" font-weight="700" text-anchor="middle">Проверка</text>
+  <text x="28" y="295" font-size="23" fill="#00685f" font-weight="700">Выдача</text>
+  <text x="314" y="295" font-size="23" fill="#ac381e" text-anchor="middle">Пауза</text>
+  <text x="612" y="295" font-size="23" fill="#00685f" font-weight="700" text-anchor="end">Продолжение</text>
+  <path d="M28 326H612" stroke="#b8c9c4" stroke-width="1.5" fill="none"/>
+  <text x="28" y="367" font-size="19" fill="#00685f" font-weight="700" class="mono" letter-spacing="0.7">RESPONSES API</text>
+  <text x="28" y="403" font-size="24" fill="#435c62">Запрошены встроенные оценки модерации</text>
+  <rect x="28" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="51" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="74" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="97" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="120" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="143" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="166" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="189" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="212" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="235" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="258" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="281" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="304" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="327" y="440" width="17" height="28" fill="#00685f"/>
+  <rect x="350" y="440" width="17" height="28" fill="#00685f"/>
+  <path d="M375 430V478" stroke="#132f39" stroke-width="3" fill="none"/>
+  <path d="M375 454H463" stroke="#132f39" stroke-width="3" fill="none"/>
+  <path d="M474 454l-13 -7v14z" stroke="#132f39" stroke-width="0" fill="#132f39"/>
+  <circle cx="495" cy="454" r="10" fill="#f7f6ef" stroke="#132f39" stroke-width="3"/>
+  <path d="M505 454h18v-20h74M523 454v20h74" stroke="#132f39" stroke-width="2.5" fill="none"/>
+  <circle cx="602" cy="434" r="7" fill="#00685f" stroke="none" stroke-width="2"/>
+  <rect x="595" y="467" width="14" height="14" fill="#ac381e"/>
+  <text x="28" y="511" font-size="23" fill="#00685f" font-weight="700">Фрагменты текста</text>
+  <text x="612" y="511" font-size="23" fill="#132f39" font-weight="700" text-anchor="end">Оценка или ошибка</text>
+  <text x="375" y="544" font-size="22" fill="#435c62" text-anchor="middle">Конец вывода</text>
+  <path d="M375 478v42" stroke="#799390" stroke-width="2" fill="none"/>
 </svg>
